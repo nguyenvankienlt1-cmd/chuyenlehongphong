@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Ôn Tập Vật Lý 12: Vật Lý Nhiệt — Đề Chuyên Lê Hồng Phong Ninh Bình (Lần 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette: Pedagogical Rainbow + Blue + Golden Star + Army Green */
+      --background: #f5f9ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #edf4fc;
+      --surface-container-high: #dceaf9;
+
+      /* Ink */
+      --on-surface: #0f243e;
+      --on-surface-variant: #445870;
+
+      /* Rules */
+      --outline: #8ba3c0;
+      --outline-variant: #d2e1f3;
+
+      /* Accents */
+      --primary: #0b5ed7;
+      --on-primary: #ffffff;
+      --primary-container: #dbeafe;
+      --on-primary-container: #0a3678;
+
+      --secondary: #2e5a27;
+      --on-secondary: #ffffff;
+      --secondary-container: #e3f0e0;
+      --on-secondary-container: #1b3b16;
+
+      --tertiary: #b45309;
+      --star-gold: #f5b700;
+      --star-container: #fff6d6;
+      --on-star-container: #6b4300;
+
+      --error: #c81e1e;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* 7-color Rainbow spectrum tokens */
+      --rb-red: #dc2626;
+      --rb-orange: #ea580c;
+      --rb-yellow: #f5b700;
+      --rb-green: #16a34a;
+      --rb-cyan: #0891b2;
+      --rb-blue: #0b5ed7;
+      --rb-violet: #7c3aed;
+
+      /* Fonts */
+      --font-headline: 'Be Vietnam Pro', sans-serif;
+      --font-body: 'Be Vietnam Pro', sans-serif;
+      --font-label: 'JetBrains Mono', 'Be Vietnam Pro', monospace;
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Shadows */
+      --shadow-blue: 0 6px 20px rgb(11 94 215 / 0.14);
+      --shadow-blue-deep: 0 12px 28px rgb(11 94 215 / 0.24);
+      --shadow-army: 0 6px 20px rgb(46 90 39 / 0.14);
+      --shadow-gold: 0 6px 20px rgb(245 183 0 / 0.22);
+      --shadow-rainbow: 0 8px 28px rgb(11 94 215 / 0.12), 0 3px 12px rgb(46 90 39 / 0.08);
+      --pop-scale: scale(1.03);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared tokens */
+      --positive: #157347;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --on-positive-container: #0f4d2e;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --focus: #0b5ed7;
+
+      /* Type scale */
+      --display-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.3rem);
+      --headline-size: clamp(1.25rem, 1.05rem + 0.55vw, 1.5rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.025rem);
+      --label-size: 0.78rem;
+
+      /* Spacing */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .rainbow-ribbon {
+      height: 7px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        var(--rb-red) 0%,
+        var(--rb-orange) 16.6%,
+        var(--rb-yellow) 33.3%,
+        var(--rb-green) 50%,
+        var(--rb-cyan) 66.6%,
+        var(--rb-blue) 83.3%,
+        var(--rb-violet) 100%
+      );
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+      display: none;
+    }
+    #fireworks-canvas.active { display: block; }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(135deg, var(--surface-container-low) 0%, var(--surface-container) 100%);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-rainbow);
+      padding: var(--space-xl);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .badge-school { background: var(--primary-container); color: var(--on-primary-container); }
+    .badge-teacher { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .badge-star { background: var(--star-container); color: var(--on-star-container); }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--star-gold);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      font-size: var(--subhead-size);
+      font-weight: 500;
+    }
+
+    .hero-emblem {
+      width: 108px;
+      height: 108px;
+      border-radius: var(--rounded-full);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--rb-cyan) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-blue);
+      flex-shrink: 0;
+      position: relative;
+      outline: 5px solid var(--star-gold);
+      outline-offset: -8px;
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-blue);
+      padding: var(--space-lg);
+    }
+    .card--army { box-shadow: var(--shadow-army); }
+    .card--gold { box-shadow: var(--shadow-gold); }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .field-label { font-size: var(--label-size); font-weight: 700; color: var(--on-surface); }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6rem 1rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 2px dashed var(--outline-variant);
+    }
+
+    .filter-pills, .utility-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-blue); }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-blue-deep); }
+    .btn-army { background: var(--secondary); color: var(--on-secondary); box-shadow: var(--shadow-army); }
+    .btn-gold { background: var(--star-gold); color: var(--on-surface); box-shadow: var(--shadow-gold); }
+    .btn-soft { background: var(--surface-container); color: var(--on-surface); border-color: var(--outline-variant); }
+    .btn-soft.active { background: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary); }
+    .btn-soft.active-army { background: var(--secondary-container); color: var(--on-secondary-container); border-color: var(--secondary); }
+    .btn-danger-soft { background: var(--error-container); color: var(--on-error-container); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-blue);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-tile:nth-child(2) { box-shadow: var(--shadow-gold); }
+    .kpi-tile:nth-child(3) { box-shadow: var(--shadow-army); }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-value.urgent { color: var(--error); }
+    .kpi-sub { font-size: 0.82rem; font-weight: 600; color: var(--on-surface-variant); }
+
+    .timer-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: var(--rounded-full);
+      background: linear-gradient(90deg, var(--rb-green), var(--rb-cyan), var(--rb-blue));
+      transition: width 200ms linear;
+    }
+    .timer-fill.warning { background: linear-gradient(90deg, var(--rb-orange), var(--rb-yellow)); }
+    .timer-fill.urgent { background: var(--error); }
+
+    .q-map-wrap {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-army);
+    }
+    .q-map-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .q-map-title { font-size: 0.9rem; font-weight: 800; color: var(--on-surface); }
+    .q-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .dot-part1 { background: var(--rb-green); }
+    .dot-part2 { background: var(--rb-blue); }
+    .dot-part3 { background: var(--rb-red); }
+
+    .q-dots-grid { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .q-dot {
+      min-width: 42px;
+      min-height: 42px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .q-dot:hover { transform: var(--pop-scale); }
+    .q-dot:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .q-dot.current {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-blue);
+    }
+    .q-dot.answered-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .q-dot.answered-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .q-dot .tier-bar {
+      width: 14px;
+      height: 3px;
+      border-radius: var(--rounded-full);
+      margin-top: 3px;
+    }
+    .tier-part1 { background: var(--rb-green); }
+    .tier-part2 { background: var(--rb-blue); }
+    .tier-part3 { background: var(--rb-red); }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-rainbow);
+      padding: var(--space-xl);
+      position: relative;
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-md);
+    }
+
+    .meta-tags { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+
+    .level-pill {
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .level-part1 { background: var(--positive-container); color: var(--on-positive-container); }
+    .level-part2 { background: var(--primary-container); color: var(--on-primary-container); }
+    .level-part3 { background: var(--error-container); color: var(--on-error-container); }
+
+    .stem-pill {
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--star-container);
+      color: var(--on-star-container);
+    }
+
+    .question-context-box {
+      background: var(--surface-container);
+      border-left: 5px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 72ch;
+    }
+
+    .question-visual-box {
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .question-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.08rem, 0.98rem + 0.5vw, 1.32rem);
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 72ch;
+    }
+
+    .speech-note {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      min-height: 1.2em;
+    }
+
+    /* Part 1: 4-Option MCQ */
+    .options-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-md); }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 0.85rem 1.2rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-blue);
+    }
+    .option-btn:disabled { cursor: default; }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--outline-variant);
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .option-status-icon { margin-left: auto; flex-shrink: 0; display: inline-flex; }
+
+    /* Part 2: True / False Grid (4 statements a, b, c, d) */
+    .tf-grid { display: grid; gap: var(--space-md); }
+    .tf-row {
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .tf-row.row-correct { background: var(--positive-container); border-color: var(--positive); }
+    .tf-row.row-wrong { background: var(--error-container); border-color: var(--error); }
+    .tf-statement { flex: 1 1 320px; font-weight: 600; line-height: 1.48; }
+    .tf-choices { display: flex; gap: var(--space-sm); flex-shrink: 0; align-items: center; flex-wrap: wrap; }
+    .tf-btn {
+      min-width: 78px;
+      min-height: 40px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all var(--dur-micro) var(--ease-out);
+    }
+    .tf-btn.selected-true { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .tf-btn.selected-false { background: var(--tertiary); color: var(--on-primary); border-color: var(--tertiary); }
+    .tf-btn:disabled { cursor: default; }
+
+    /* Part 3: Short Answer Numeric Input */
+    .short-answer-box {
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .short-input {
+      max-width: 240px;
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    /* Feedback & Detailed Solution Panel */
+    .feedback-panel {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 6px solid var(--primary);
+      display: none;
+    }
+    .feedback-panel.visible { display: block; animation: fadeSlideUp var(--dur-long) var(--ease-out); }
+    .feedback-panel.correct { background: var(--positive-container); border-left-color: var(--positive); }
+    .feedback-panel.wrong { background: var(--error-container); border-left-color: var(--error); }
+
+    .feedback-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .feedback-heading {
+      font-size: 1.12rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin: 0;
+    }
+
+    .explanation-body {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-sm);
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+    .explanation-body p { margin: 0 0 var(--space-sm) 0; max-width: 72ch; }
+    .explanation-body p:last-child { margin-bottom: 0; }
+
+    .feedback-actions {
+      margin-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+    }
+
+    /* Summary & Leaderboard View */
+    .summary-section { display: none; gap: var(--space-lg); }
+    .summary-section.visible { display: grid; animation: fadeSlideUp var(--dur-long) var(--ease-out); }
+
+    .summary-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-blue-deep);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .summary-hero h2 { margin: 0 0 var(--space-xs) 0; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); font-weight: 900; }
+    .summary-hero p { margin: 0; opacity: 0.94; max-width: 62ch; }
+    .rank-medal {
+      background: var(--star-gold);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      text-align: center;
+      font-weight: 900;
+      box-shadow: var(--shadow-gold);
+    }
+    .rank-medal .big-grade {
+      font-size: 2.2rem;
+      line-height: 1.05;
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .stat-bar-row { display: grid; gap: var(--space-xs); margin-bottom: var(--space-md); }
+    .stat-bar-row:last-child { margin-bottom: 0; }
+    .stat-bar-meta { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; }
+    .stat-track { height: 12px; border-radius: var(--rounded-full); background: var(--surface-container-high); overflow: hidden; }
+    .stat-fill { height: 100%; border-radius: var(--rounded-full); background: var(--primary); transition: width var(--dur-long) var(--ease-out); }
+    .stat-fill.army { background: var(--secondary); }
+    .stat-fill.cyan { background: var(--rb-cyan); }
+    .stat-fill.orange { background: var(--rb-orange); }
+    .stat-fill.violet { background: var(--rb-violet); }
+
+    .table-scroll { overflow-x: auto; margin-top: var(--space-md); }
+    table.leaderboard-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: left; }
+    .leaderboard-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: 0.8rem 0.9rem;
+    }
+    .leaderboard-table td {
+      padding: 0.78rem 0.9rem;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .leaderboard-table tr.is-current-user td { background: var(--star-container); font-weight: 800; }
+
+    .review-list { display: grid; gap: var(--space-md); margin-top: var(--space-md); }
+    .review-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 5px solid var(--outline);
+    }
+    .review-item.correct { border-left-color: var(--positive); }
+    .review-item.wrong { border-left-color: var(--error); }
+
+    .site-footer {
+      text-align: center;
+      padding: var(--space-lg) var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      border-top: 2px solid var(--outline-variant);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .hero-card { grid-template-columns: 1fr; padding: var(--space-lg); }
+      .hero-emblem { width: 80px; height: 80px; margin: 0 auto; }
+      .summary-hero { grid-template-columns: 1fr; }
+      .question-card { padding: var(--space-lg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="rainbow-ribbon" aria-hidden="true"></div>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-grid">
+    <!-- Hero Banner -->
+    <header class="hero-card">
+      <div>
+        <div class="hero-badges">
+          <span class="badge-pill badge-school">
+            <i data-lucide="graduation-cap" width="16" height="16" aria-hidden="true"></i>
+            Vật Lý 12 · Chương trình GDPT 2018
+          </span>
+          <span class="badge-pill badge-teacher">
+            <i data-lucide="file-check-2" width="16" height="16" aria-hidden="true"></i>
+            Đề Chuyên Lê Hồng Phong – Ninh Bình (Lần 1 · 2026–2027)
+          </span>
+          <span class="badge-pill badge-star">
+            <i data-lucide="flame" width="16" height="16" aria-hidden="true"></i>
+            Chuyên đề: Vật Lý Nhiệt (28 Câu Chuẩn Cấu Trúc)
+          </span>
+        </div>
+        <h1 class="display-title">Luyện Đề Trực Tuyến: <em>Vật Lý Nhiệt 12</em></h1>
+        <p class="hero-subtitle">
+          Trọn bộ 28 câu hỏi chuẩn cấu trúc mới của Bộ GD&amp;ĐT từ trường THPT Chuyên Lê Hồng Phong – Ninh Bình (18 câu Trắc nghiệm 4 lựa chọn · 4 câu Đúng/Sai thực nghiệm · 6 câu Trả lời ngắn) kèm sơ đồ trực quan, tùy chọn thời gian linh hoạt và lời giải chi tiết từng bước.
+        </p>
+      </div>
+      <div class="hero-emblem" aria-hidden="true">
+        <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 8C32 8 44 20 44 33C44 40.5 38.6 46 32 46C25.4 46 20 40.5 20 33C20 27 24 21 27 18C27 23 30 25 32 25C30 20 32 13 32 8Z" fill="var(--star-gold)" stroke="var(--on-primary)" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M16 52H48" stroke="var(--on-primary)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M22 57H42" stroke="var(--star-gold)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Student Profile, Mode Filter & Interactive Controls -->
+    <section class="card" aria-label="Thiết lập bài luyện đề">
+      <div class="setup-grid">
+        <div class="field-group">
+          <label class="field-label" for="student-name">Họ và tên học sinh</label>
+          <input class="text-input" id="student-name" type="text" maxlength="60" placeholder="Ví dụ: Lê Minh Đức" oninput="saveStudentDraft()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="student-class">Lớp / Đơn vị</label>
+          <input class="text-input" id="student-class" type="text" maxlength="25" placeholder="Ví dụ: 12 Lý" oninput="saveStudentDraft()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="btn-start-quiz">Thao tác nhanh</label>
+          <button type="button" class="btn btn-primary" id="btn-start-quiz" onclick="startQuizFromCurrentMode()">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            Làm lại từ đầu
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="filter-pills" role="group" aria-label="Chọn phần thi">
+          <button type="button" class="btn btn-soft active" id="mode-all" onclick="setMode('all')">Trọn đề (28 câu)</button>
+          <button type="button" class="btn btn-soft" id="mode-part1" onclick="setMode('part1')">Phần I: TN 4 lựa chọn (18)</button>
+          <button type="button" class="btn btn-soft" id="mode-part2" onclick="setMode('part2')">Phần II: Đúng / Sai (4)</button>
+          <button type="button" class="btn btn-soft" id="mode-part3" onclick="setMode('part3')">Phần III: Trả lời ngắn (6)</button>
+        </div>
+
+        <div class="utility-pills">
+          <button type="button" class="btn btn-soft" id="btn-toggle-timer" onclick="cycleTimerMode()" title="Bấm để chuyển chế độ thời gian">
+            <i data-lucide="infinity" width="17" height="17" aria-hidden="true"></i>
+            Thời gian: Tự do
+          </button>
+          <button type="button" class="btn btn-soft active" id="btn-toggle-sound" onclick="toggleSound()" aria-pressed="true">
+            <i data-lucide="volume-2" width="17" height="17" aria-hidden="true"></i>
+            Âm thanh: Bật
+          </button>
+          <button type="button" class="btn btn-soft" id="btn-toggle-autospeech" onclick="toggleAutoSpeech()" aria-pressed="false">
+            <i data-lucide="mic" width="17" height="17" aria-hidden="true"></i>
+            Tự đọc: Tắt
+          </button>
+          <button type="button" class="btn btn-gold" id="btn-view-leaderboard" onclick="openLeaderboardPanel()">
+            <i data-lucide="trophy" width="17" height="17" aria-hidden="true"></i>
+            Bảng xếp hạng
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Quiz Area -->
+    <section id="quiz-workspace" aria-label="Không gian làm bài Vật lý">
+      <!-- KPI Strip -->
+      <div class="kpi-grid" style="margin-bottom: var(--space-lg);">
+        <div class="kpi-tile">
+          <span class="kpi-label">TIẾN ĐỘ BÀI LÀM</span>
+          <span class="kpi-value" id="kpi-progress">Câu 1 / 28</span>
+          <span class="kpi-sub" id="kpi-level-sub">Phần I · Nhiều phương án lựa chọn</span>
+        </div>
+
+        <div class="kpi-tile">
+          <span class="kpi-label">ĐỒNG HỒ THỜI GIAN</span>
+          <span class="kpi-value" id="kpi-timer">∞ Tự do</span>
+          <div class="timer-track" aria-hidden="true">
+            <div class="timer-fill" id="timer-bar"></div>
+          </div>
+        </div>
+
+        <div class="kpi-tile">
+          <span class="kpi-label">ĐIỂM CHUẨN BỘ GD&amp;ĐT (HỆ 10)</span>
+          <span class="kpi-value" id="kpi-score">0.00 đ</span>
+          <span class="kpi-sub" id="kpi-streak">Chuỗi trọn điểm: 0 câu</span>
+        </div>
+
+        <div class="kpi-tile">
+          <span class="kpi-label">SỐ CÂU HOÀN THÀNH</span>
+          <span class="kpi-value" id="kpi-accuracy">0%</span>
+          <span class="kpi-sub" id="kpi-correct-count">Đạt trọn điểm 0 / 0 câu đã làm</span>
+        </div>
+      </div>
+
+      <!-- Navigator Map -->
+      <div class="q-map-wrap" style="margin-bottom: var(--space-lg);">
+        <div class="q-map-header">
+          <span class="q-map-title">Sơ đồ 28 câu hỏi chuẩn cấu trúc (bấm số để chuyển nhanh)</span>
+          <div class="q-legend">
+            <span><span class="legend-dot dot-part1"></span>Phần I: 18 câu (0,25đ · 2 phút)</span>
+            <span><span class="legend-dot dot-part2"></span>Phần II: 4 câu Đúng/Sai (1,0đ · 10 phút / 2,5p mỗi ý)</span>
+            <span><span class="legend-dot dot-part3"></span>Phần III: 6 câu Trả lời ngắn (0,25đ · 5 phút)</span>
+          </div>
+        </div>
+        <div class="q-dots-grid" id="q-dots-grid"></div>
+      </div>
+
+      <!-- Main Question Card -->
+      <article class="question-card" id="question-card">
+        <div class="question-meta">
+          <div class="meta-tags">
+            <span class="level-pill level-part1" id="q-level-badge">Phần I · Câu 1 (Tối đa 0.25 đ)</span>
+            <span class="stem-pill" id="q-stem-badge">Động năng phân tử &amp; Nhiệt độ</span>
+          </div>
+          <button type="button" class="btn btn-soft" id="btn-speak-question" onclick="speakCurrentQuestion()">
+            <i data-lucide="volume-2" width="18" height="18" aria-hidden="true"></i>
+            Đọc đề bài
+          </button>
+        </div>
+
+        <!-- Shared Context Box -->
+        <div class="question-context-box hidden" id="q-context-box"></div>
+
+        <h2 class="question-text" id="q-text">Đang tải câu hỏi...</h2>
+
+        <!-- Visual Diagram Container -->
+        <div class="question-visual-box hidden" id="q-visual-box"></div>
+
+        <!-- Mode A: Part 1 MCQ -->
+        <div class="options-grid" id="options-grid" role="group" aria-label="Các phương án trả lời">
+          <button type="button" class="option-btn" id="opt-0" onclick="selectMcqAnswer(0)">
+            <span class="option-letter">A</span>
+            <span class="option-content" id="opt-text-0"></span>
+            <span class="option-status-icon" id="opt-icon-0" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="option-btn" id="opt-1" onclick="selectMcqAnswer(1)">
+            <span class="option-letter">B</span>
+            <span class="option-content" id="opt-text-1"></span>
+            <span class="option-status-icon" id="opt-icon-1" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="option-btn" id="opt-2" onclick="selectMcqAnswer(2)">
+            <span class="option-letter">C</span>
+            <span class="option-content" id="opt-text-2"></span>
+            <span class="option-status-icon" id="opt-icon-2" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="option-btn" id="opt-3" onclick="selectMcqAnswer(3)">
+            <span class="option-letter">D</span>
+            <span class="option-content" id="opt-text-3"></span>
+            <span class="option-status-icon" id="opt-icon-3" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Mode B: Part 2 True / False -->
+        <div class="tf-grid hidden" id="tf-grid"></div>
+        <div id="tf-submit-wrap" class="hidden" style="margin-top: var(--space-md);">
+          <button type="button" class="btn btn-primary" id="btn-submit-tf" onclick="submitTfAnswer(false)">
+            <i data-lucide="check-circle" width="18" height="18" aria-hidden="true"></i>
+            Chốt đáp án 4 ý Đúng / Sai
+          </button>
+        </div>
+
+        <!-- Mode C: Part 3 Short Answer -->
+        <div class="short-answer-box hidden" id="short-answer-box">
+          <label class="field-label" for="short-input-field" style="font-size: 0.95rem;">Nhập đáp số (dùng dấu phẩy hoặc dấu chấm thập phân):</label>
+          <input type="text" class="text-input short-input" id="short-input-field" placeholder="VD: 93 hoặc 6,9" onkeydown="if(event.key==='Enter') submitShortAnswer()">
+          <button type="button" class="btn btn-primary" id="btn-submit-short" onclick="submitShortAnswer()">
+            <i data-lucide="send" width="17" height="17" aria-hidden="true"></i>
+            Kiểm tra đáp án
+          </button>
+        </div>
+
+        <div class="speech-note" id="speech-status" aria-live="polite"></div>
+
+        <!-- Feedback & Detailed Solution Panel -->
+        <div class="feedback-panel" id="feedback-panel" aria-live="polite">
+          <div class="feedback-top">
+            <h3 class="feedback-heading" id="feedback-heading">Hướng dẫn giải chi tiết</h3>
+            <button type="button" class="btn btn-soft" id="btn-speak-explanation" onclick="speakCurrentExplanation()">
+              <i data-lucide="audio-lines" width="17" height="17" aria-hidden="true"></i>
+              Đọc lời giải
+            </button>
+          </div>
+          <div class="explanation-body" id="explanation-body"></div>
+          <div class="feedback-actions">
+            <button type="button" class="btn btn-soft" id="btn-prev-question" onclick="goPrevQuestion()">
+              <i data-lucide="arrow-left" width="17" height="17" aria-hidden="true"></i>
+              Câu trước
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-next-question" onclick="goNextQuestion()">
+              Câu tiếp theo
+              <i data-lucide="arrow-right" width="17" height="17" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Summary, Analytics, Fireworks & Leaderboard -->
+    <section class="summary-section" id="summary-section" aria-label="Tổng kết kết quả và bảng xếp hạng">
+      <div class="summary-hero">
+        <div>
+          <h2 id="summary-title">Hoàn thành bài luyện đề Vật Lý 12!</h2>
+          <p id="summary-subtitle">Chúc mừng em đã hoàn thành đề ôn tập Vật Lý Nhiệt (Chuyên Lê Hồng Phong – Ninh Bình Lần 1).</p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-gold" id="btn-replay-fireworks" onclick="launchFireworksBurst()">
+              <i data-lucide="sparkles" width="17" height="17" aria-hidden="true"></i>
+              Bắn pháo hoa chúc mừng
+            </button>
+            <button type="button" class="btn btn-soft" id="btn-back-to-quiz" onclick="returnToQuiz()">
+              <i data-lucide="rotate-ccw" width="17" height="17" aria-hidden="true"></i>
+              Làm lại đề mới
+            </button>
+          </div>
+        </div>
+        <div class="rank-medal">
+          <span style="font-size: 0.78rem; text-transform: uppercase;">Điểm chuẩn (Hệ 10)</span>
+          <span class="big-grade" id="summary-grade-10">0.00</span>
+          <span id="summary-rank-badge" style="font-size: 0.85rem;">Tân binh Vật lý</span>
+        </div>
+      </div>
+
+      <!-- Summary Key Figures -->
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <span class="kpi-label">ĐIỂM QUY ĐỔI HỆ 10</span>
+          <span class="kpi-value" id="sum-total-score">0.00 / 10</span>
+          <span class="kpi-sub">Theo thang điểm TN THPT</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">SỐ CÂU ĐẠT TRỌN ĐIỂM</span>
+          <span class="kpi-value" id="sum-correct-ratio">0 / 28</span>
+          <span class="kpi-sub" id="sum-accuracy-pct">Tỉ lệ: 0%</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">CHUỖI ĐÚNG DÀI NHẤT</span>
+          <span class="kpi-value" id="sum-best-streak">0 câu</span>
+          <span class="kpi-sub">Phong độ làm bài</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">THỜI GIAN TRUNG BÌNH</span>
+          <span class="kpi-value" id="sum-avg-time">0s</span>
+          <span class="kpi-sub">Mỗi câu hỏi</span>
+        </div>
+      </div>
+
+      <!-- Breakdown by Part & Physics Topic -->
+      <div class="analytics-grid">
+        <div class="card card--army">
+          <h3 style="margin: 0 0 var(--space-md) 0; font-size: var(--headline-size);">Phân tích điểm theo 3 Phần thi</h3>
+          <div class="stat-bar-row">
+            <div class="stat-bar-meta">
+              <span>Phần I: Trắc nghiệm 4 lựa chọn (Tối đa 4,50đ)</span>
+              <span id="part-stat-part1">0.00 / 4.50</span>
+            </div>
+            <div class="stat-track"><div class="stat-fill army" id="part-bar-part1" style="width: 0%;"></div></div>
+          </div>
+          <div class="stat-bar-row">
+            <div class="stat-bar-meta">
+              <span>Phần II: Trắc nghiệm Đúng / Sai (Tối đa 4,00đ)</span>
+              <span id="part-stat-part2">0.00 / 4.00</span>
+            </div>
+            <div class="stat-track"><div class="stat-fill" id="part-bar-part2" style="width: 0%;"></div></div>
+          </div>
+          <div class="stat-bar-row">
+            <div class="stat-bar-meta">
+              <span>Phần III: Trả lời ngắn (Tối đa 1,50đ)</span>
+              <span id="part-stat-part3">0.00 / 1.50</span>
+            </div>
+            <div class="stat-track"><div class="stat-fill orange" id="part-bar-part3" style="width: 0%;"></div></div>
+          </div>
+        </div>
+
+        <div class="card card--gold">
+          <h3 style="margin: 0 0 var(--space-md) 0; font-size: var(--headline-size);">Mức độ nắm vững chuyên đề Nhiệt học</h3>
+          <div class="stat-bar-row">
+            <div class="stat-bar-meta"><span>Mô hình động học phân tử &amp; Sự chuyển thể</span><span id="topic-stat-state">0 / 0</span></div>
+            <div class="stat-track"><div class="stat-fill" id="topic-bar-state" style="width: 0%;"></div></div>
+          </div>
+          <div class="stat-bar-row">
+            <div class="stat-bar-meta"><span>Nội năng &amp; Định luật I Nhiệt động lực học</span><span id="topic-stat-thermo">0 / 0</span></div>
+            <div class="stat-track"><div class="stat-fill cyan" id="topic-bar-thermo" style="width: 0%;"></div></div>
+          </div>
+          <div class="stat-bar-row">
+            <div class="stat-bar-meta"><span>Thang nhiệt độ &amp; Cân bằng nhiệt</span><span id="topic-stat-temp">0 / 0</span></div>
+            <div class="stat-track"><div class="stat-fill orange" id="topic-bar-temp" style="width: 0%;"></div></div>
+          </div>
+          <div class="stat-bar-row">
+            <div class="stat-bar-meta"><span>Nhiệt dung riêng – Nhiệt nóng chảy – Nhiệt hóa hơi</span><span id="topic-stat-heat">0 / 0</span></div>
+            <div class="stat-track"><div class="stat-fill army" id="topic-bar-heat" style="width: 0%;"></div></div>
+          </div>
+          <div class="stat-bar-row">
+            <div class="stat-bar-meta"><span>Thực hành thí nghiệm Vật lý nhiệt</span><span id="topic-stat-exp">0 / 0</span></div>
+            <div class="stat-track"><div class="stat-fill violet" id="topic-bar-exp" style="width: 0%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard Card -->
+      <div class="card" id="leaderboard-card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <div>
+            <h3 style="margin: 0; font-size: var(--headline-size);">Bảng Xếp Hạng Thành Tích Luyện Đề</h3>
+            <p style="margin: 0.25rem 0 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+              Lưu trữ điểm thi thử Vật Lý 12 của học sinh.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-soft" id="btn-export-csv" onclick="exportLeaderboardCsv()">
+              <i data-lucide="download" width="17" height="17" aria-hidden="true"></i>
+              Xuất bảng điểm (.CSV)
+            </button>
+            <button type="button" class="btn btn-danger-soft" id="btn-clear-board" onclick="clearLeaderboard(this)">
+              <i data-lucide="trash-2" width="17" height="17" aria-hidden="true"></i>
+              Xóa lịch sử bảng
+            </button>
+          </div>
+        </div>
+
+        <div id="leaderboard-empty" style="padding: var(--space-lg); text-align: center; color: var(--on-surface-variant); background: var(--surface-container); border-radius: var(--rounded); margin-top: var(--space-md);">
+          Chưa có lượt hoàn thành nào được ghi nhận. Hãy hoàn thành bài luyện đề để lưu điểm vào bảng xếp hạng!
+        </div>
+
+        <div class="table-scroll hidden" id="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Hạng</th>
+                <th>Học sinh</th>
+                <th>Lớp</th>
+                <th>Phần thi</th>
+                <th>Số câu trọn điểm</th>
+                <th>Điểm hệ 10</th>
+                <th>Xếp loại</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detailed Answer Review List -->
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <h3 style="margin: 0; font-size: var(--headline-size);">Xem lại toàn bộ lời giải chi tiết 28 câu</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+            <button type="button" class="btn btn-soft active" id="rev-filter-all" onclick="setReviewFilter('all')">Tất cả</button>
+            <button type="button" class="btn btn-soft" id="rev-filter-wrong" onclick="setReviewFilter('wrong')">Câu làm sai / thiếu điểm</button>
+            <button type="button" class="btn btn-soft" id="rev-filter-correct" onclick="setReviewFilter('correct')">Câu đạt trọn điểm</button>
+          </div>
+        </div>
+        <div class="review-list" id="review-list"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>Ôn Tập Vật Lý 12 · Chuyên đề Vật Lý Nhiệt</strong> · Nguồn đề: <strong>Đề Vật Lý Chuyên Lê Hồng Phong – Ninh Bình (Lần 1, năm học 2026–2027)</strong> · Đầy đủ 3 phần chuẩn cấu trúc thi Tốt nghiệp THPT.
+    </footer>
+  </main>
+
+  <script>
+    // SVG Visuals for Phase Diagram (Part 1 Q13), Calorimeter Apparatus (Part 1 Q15), Heat Dissipation Circuit (Part 2 Q1), Latent Heat of Vaporization Setup (Part 2 Q2)
+    const SVG_P1_C13 = `
+      <svg width="360" height="190" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+        <rect x="0" y="0" width="360" height="190" rx="10" fill="#ffffff"/>
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0b5ed7"/>
+          </marker>
+          <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+          </marker>
+        </defs>
+        <!-- Boxes: Rắn (top), Lỏng (bottom-left), Khí (bottom-right) -->
+        <rect x="135" y="18" width="90" height="36" rx="10" fill="#dbeafe" stroke="#0b5ed7" stroke-width="2"/>
+        <text x="180" y="41" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="800" fill="#0a3678">Rắn</text>
+
+        <rect x="35" y="128" width="90" height="36" rx="10" fill="#dcfce7" stroke="#157347" stroke-width="2"/>
+        <text x="80" y="151" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="800" fill="#0f4d2e">Lỏng</text>
+
+        <rect x="235" y="128" width="90" height="36" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="280" y="151" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="14" font-weight="800" fill="#78350f">Khí</text>
+
+        <!-- (1) Rắn -> Lỏng -->
+        <path d="M 135 45 L 82 122" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+        <circle cx="94" cy="76" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="94" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#dc2626">(1)</text>
+
+        <!-- (2) Lỏng -> Khí -->
+        <path d="M 130 146 L 228 146" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+        <circle cx="180" cy="146" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="180" y="150" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#dc2626">(2)</text>
+
+        <!-- (3) Khí -> Rắn -->
+        <path d="M 278 122 L 225 45" fill="none" stroke="#0b5ed7" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+        <circle cx="266" cy="76" r="12" fill="#dbeafe" stroke="#0b5ed7" stroke-width="1.5"/>
+        <text x="266" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#0b5ed7">(3)</text>
+      </svg>
+    `;
+
+    const SVG_P1_C15 = `
+      <svg width="420" height="200" viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+        <rect x="0" y="0" width="420" height="200" rx="10" fill="#ffffff"/>
+        <!-- (1) Biến thế nguồn -->
+        <rect x="24" y="65" width="76" height="65" rx="8" fill="#edf4fc" stroke="#0f243e" stroke-width="2"/>
+        <rect x="34" y="76" width="32" height="20" rx="3" fill="#ffffff" stroke="#8ba3c0" stroke-width="1.5"/>
+        <circle cx="84" cy="84" r="5" fill="#dc2626"/>
+        <circle cx="84" cy="102" r="5" fill="#0b5ed7"/>
+        <circle cx="62" cy="145" r="12" fill="#0b5ed7"/>
+        <text x="62" y="149" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#ffffff">(1)</text>
+
+        <!-- (2) Oát kế -->
+        <rect x="142" y="72" width="66" height="54" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <circle cx="158" cy="88" r="4" fill="#0f243e"/>
+        <circle cx="192" cy="88" r="4" fill="#0f243e"/>
+        <circle cx="158" cy="110" r="4" fill="#0f243e"/>
+        <circle cx="192" cy="110" r="4" fill="#0f243e"/>
+        <circle cx="175" cy="145" r="12" fill="#dc2626"/>
+        <text x="175" y="149" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#ffffff">(2)</text>
+
+        <!-- Wires -->
+        <polyline points="84,84 120,84 120,88 158,88" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <polyline points="84,102 120,102 120,110 158,110" fill="none" stroke="#0b5ed7" stroke-width="2"/>
+        <polyline points="192,88 286,88 286,118" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <polyline points="192,110 314,110 314,118" fill="none" stroke="#0b5ed7" stroke-width="2"/>
+
+        <!-- (3) Nhiệt kế -->
+        <rect x="262" y="18" width="10" height="125" rx="5" fill="#ffffff" stroke="#0f243e" stroke-width="1.8"/>
+        <line x1="267" y1="55" x2="267" y2="138" stroke="#dc2626" stroke-width="3"/>
+        <circle cx="242" cy="36" r="12" fill="#0b5ed7"/>
+        <text x="242" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#ffffff">(3)</text>
+
+        <!-- (4) Bình nhiệt lượng kế -->
+        <rect x="250" y="68" width="96" height="92" rx="8" fill="none" stroke="#0f243e" stroke-width="2.4"/>
+        <rect x="253" y="92" width="90" height="65" rx="4" fill="#dbeafe" opacity="0.8"/>
+        <rect x="245" y="62" width="106" height="8" rx="3" fill="#445870"/>
+        <!-- Dây điện trở -->
+        <path d="M 286 118 L 286 132 L 292 126 L 298 138 L 304 126 L 310 138 L 314 132 L 314 118" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+        <circle cx="372" cy="115" r="12" fill="#dc2626"/>
+        <text x="372" y="119" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="800" fill="#ffffff">(4)</text>
+      </svg>
+    `;
+
+    const SVG_P2_C1 = `
+      <svg width="390" height="215" viewBox="0 0 390 215" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+        <rect x="0" y="0" width="390" height="215" rx="10" fill="#ffffff"/>
+        <!-- Circuit wires -->
+        <polyline points="55,150 55,34 185,34" fill="none" stroke="#0b5ed7" stroke-width="2.2"/>
+        <polyline points="225,34 265,34" fill="none" stroke="#0b5ed7" stroke-width="2.2"/>
+        <polyline points="325,34 355,34 355,82 265,82" fill="none" stroke="#0b5ed7" stroke-width="2.2"/>
+        <polyline points="215,82 145,82 145,150" fill="none" stroke="#0b5ed7" stroke-width="2.2"/>
+
+        <!-- Oát kế -->
+        <rect x="185" y="16" width="40" height="36" rx="4" fill="#0f243e"/>
+        <rect x="191" y="22" width="28" height="24" rx="2" fill="#ffffff"/>
+        <line x1="197" y1="40" x2="213" y2="27" stroke="#0f243e" stroke-width="2"/>
+        <text x="205" y="12" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#0f243e">Oát kế</text>
+
+        <!-- Biến trở -->
+        <rect x="265" y="24" width="60" height="20" fill="#0b5ed7"/>
+        <line x1="272" y1="50" x2="318" y2="16" stroke="#0f243e" stroke-width="2"/>
+        <polygon points="320,14 311,16 316,22" fill="#0f243e"/>
+
+        <!-- Khóa K -->
+        <circle cx="215" cy="82" r="4" fill="#0f243e"/>
+        <circle cx="265" cy="82" r="4" fill="#0f243e"/>
+        <line x1="215" y1="82" x2="258" y2="62" stroke="#0f243e" stroke-width="2.5"/>
+        <text x="238" y="64" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#0f243e">K</text>
+
+        <!-- Bình nước -->
+        <polyline points="35,95 35,192 165,192 165,95" fill="none" stroke="#0f243e" stroke-width="2.5"/>
+        <rect x="37" y="118" width="126" height="72" fill="#dbeafe" opacity="0.85"/>
+        <!-- Điện trở R -->
+        <rect x="70" y="164" width="60" height="16" fill="#0b5ed7"/>
+        <line x1="55" y1="150" x2="55" y2="172" stroke="#0b5ed7" stroke-width="2.2"/>
+        <line x1="55" y1="172" x2="70" y2="172" stroke="#0b5ed7" stroke-width="2.2"/>
+        <line x1="145" y1="150" x2="145" y2="172" stroke="#0b5ed7" stroke-width="2.2"/>
+        <line x1="130" y1="172" x2="145" y2="172" stroke="#0b5ed7" stroke-width="2.2"/>
+        <text x="100" y="207" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="800" fill="#0f243e">R</text>
+
+        <!-- Nhiệt kế -->
+        <rect x="92" y="75" width="16" height="24" rx="3" fill="#dceaf9" stroke="#0f243e" stroke-width="1.5"/>
+        <line x1="100" y1="99" x2="100" y2="146" stroke="#0f243e" stroke-width="2.5"/>
+        <text x="100" y="65" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#0f243e">Nhiệt kế</text>
+      </svg>
+    `;
+
+    const SVG_P2_C2 = `
+      <svg width="430" height="215" viewBox="0 0 430 215" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; height:auto;">
+        <rect x="0" y="0" width="430" height="215" rx="10" fill="#ffffff"/>
+        <!-- Biến áp nguồn -->
+        <rect x="20" y="82" width="76" height="58" rx="6" fill="#edf4fc" stroke="#0f243e" stroke-width="2"/>
+        <rect x="30" y="92" width="32" height="20" rx="2" fill="#ffffff" stroke="#8ba3c0" stroke-width="1.5"/>
+        <text x="58" y="62" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#0f243e">Biến áp</text>
+        <text x="58" y="75" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#0f243e">nguồn</text>
+
+        <!-- Oát kế -->
+        <rect x="135" y="88" width="60" height="50" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <circle cx="150" cy="102" r="3.5" fill="#0f243e"/>
+        <circle cx="180" cy="102" r="3.5" fill="#0f243e"/>
+        <circle cx="150" cy="122" r="3.5" fill="#0f243e"/>
+        <circle cx="180" cy="122" r="3.5" fill="#0f243e"/>
+        <text x="165" y="78" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#0f243e">Oát kế</text>
+
+        <!-- Wires -->
+        <line x1="96" y1="102" x2="150" y2="102" stroke="#0f243e" stroke-width="1.8"/>
+        <line x1="96" y1="122" x2="150" y2="122" stroke="#0f243e" stroke-width="1.8"/>
+        <polyline points="180,102 212,102 212,26 274,26 274,108" fill="none" stroke="#0f243e" stroke-width="1.8"/>
+        <polyline points="180,122 222,122 222,38 302,38 302,108" fill="none" stroke="#0f243e" stroke-width="1.8"/>
+
+        <!-- Nhiệt lượng kế & Cân -->
+        <rect x="242" y="56" width="92" height="94" rx="6" fill="none" stroke="#0f243e" stroke-width="2.2"/>
+        <rect x="245" y="82" width="86" height="65" fill="#dbeafe" opacity="0.85"/>
+        <!-- Dây điện trở -->
+        <path d="M 274 108 L 274 120 L 279 114 L 284 126 L 289 114 L 294 126 L 299 114 L 302 120 L 302 108" fill="none" stroke="#dc2626" stroke-width="2"/>
+        <!-- Cân điện tử -->
+        <rect x="248" y="156" width="80" height="10" rx="2" fill="#cbd5e1" stroke="#445870" stroke-width="1.5"/>
+        <rect x="234" y="170" width="108" height="24" rx="4" fill="#1e293b"/>
+        <rect x="268" y="175" width="40" height="12" rx="2" fill="#e2e8f0"/>
+
+        <text x="348" y="45" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#0f243e">Nhiệt lượng kế</text>
+        <text x="355" y="118" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#0f243e">Dây điện trở</text>
+        <text x="212" y="182" text-anchor="end" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" fill="#0f243e">Cân</text>
+      </svg>
+    `;
+
+    const QUESTION_BANK = [
+      // === PHẦN I: TRẮC NGHIỆM 4 LỰA CHỌN (18 CÂU — 0,25 ĐIỂM/CÂU — 2 PHÚT) ===
+      {
+        id: 1,
+        part: 'part1',
+        partLabel: `Phần I · Câu 1`,
+        topicKey: 'temp',
+        topicLabel: `Động năng phân tử & Nhiệt độ`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Phát biểu nào sau đây là đúng?`,
+        options: [
+          `Nhiệt độ của một vật càng cao thì động năng trung bình của các phân tử cấu tạo nên vật càng lớn.`,
+          `Chỉ thực hiện công mới làm thay đổi nội năng của vật.`,
+          `Tổng động năng của tất cả các phân tử cấu tạo nên vật được gọi là nội năng của vật.`,
+          `Chuyển động Brown của các hạt lơ lửng trong chất lỏng là chuyển động nhiệt.`
+        ],
+        correct: 0,
+        explanation: `Nhiệt độ của một vật càng cao thì các phân tử cấu tạo nên vật chuyển động nhiệt càng nhanh, do đó động năng trung bình của chúng càng lớn. Chọn A.`
+      },
+      {
+        id: 2,
+        part: 'part1',
+        partLabel: `Phần I · Câu 2`,
+        topicKey: 'temp',
+        topicLabel: `Điều kiện cân bằng nhiệt`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Hai vật tiếp xúc với nhau sẽ không có sự truyền nhiệt nếu chúng có cùng`,
+        options: [`nhiệt độ.`, `nhiệt dung riêng.`, `thể tích.`, `nội năng.`],
+        correct: 0,
+        explanation: `Hai vật tiếp xúc nhau ở trạng thái cân bằng nhiệt (cùng nhiệt độ) thì không có sự truyền nhiệt giữa chúng. Chọn A.`
+      },
+      {
+        id: 3,
+        part: 'part1',
+        partLabel: `Phần I · Câu 3`,
+        topicKey: 'temp',
+        topicLabel: `Đơn vị nhiệt độ trong hệ SI`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Đơn vị đo nhiệt độ trong hệ đo lường SI là`,
+        options: [`Celsius.`, `Fahrenheit.`, `Rankine.`, `Kelvin.`],
+        correct: 3,
+        explanation: `Đơn vị đo nhiệt độ trong hệ đo lường quốc tế SI là Kelvin (K). Chọn D.`
+      },
+      {
+        id: 4,
+        part: 'part1',
+        partLabel: `Phần I · Câu 4`,
+        topicKey: 'heat',
+        topicLabel: `Nhiệt nóng chảy riêng`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Nhiệt nóng chảy riêng của một chất rắn là đại lượng có giá trị bằng nhiệt lượng cần cung cấp để`,
+        options: [
+          `làm toàn bộ khối chất rắn nóng chảy hết ở nhiệt độ bất kì.`,
+          `làm 1 kg chất rắn đó tăng nhiệt độ đến điểm nóng chảy.`,
+          `làm 1 kg chất rắn đó nóng chảy hoàn toàn ở nhiệt độ nóng chảy.`,
+          `làm 1 mol chất rắn đó tăng nhiệt độ lên thêm 1°C.`
+        ],
+        correct: 2,
+        explanation: `Theo định nghĩa, nhiệt nóng chảy riêng của chất rắn là nhiệt lượng cần cung cấp để làm 1 kg chất rắn đó nóng chảy hoàn toàn ở nhiệt độ nóng chảy. Chọn C.`
+      },
+      {
+        id: 5,
+        part: 'part1',
+        partLabel: `Phần I · Câu 5`,
+        topicKey: 'temp',
+        topicLabel: `Nhiệt độ không tuyệt đối`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Nhiệt độ không tuyệt đối là nhiệt độ mà tại đó các phân tử có`,
+        options: [
+          `động năng chuyển động nhiệt bằng không và thế năng tương tác giữa chúng là tối thiểu.`,
+          `động năng chuyển động nhiệt cực đại và thế năng tương tác giữa chúng là cực đại.`,
+          `động năng chuyển động nhiệt cực đại và thế năng tương tác giữa chúng là bằng không.`,
+          `động năng chuyển động nhiệt bằng không và thế năng tương tác giữa chúng là cực đại.`
+        ],
+        correct: 0,
+        explanation: `Tại nhiệt độ không tuyệt đối (0 K), động năng chuyển động nhiệt của các phân tử bằng không và thế năng tương tác giữa chúng đạt giá trị tối thiểu. Chọn A.`
+      },
+      {
+        id: 6,
+        part: 'part1',
+        partLabel: `Phần I · Câu 6`,
+        topicKey: 'thermo',
+        topicLabel: `Truyền nhiệt & Nội năng`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Khi hai vật có nhiệt độ khác nhau tiếp xúc với nhau thì xảy ra quá trình truyền nhiệt. Quá trình này làm thay đổi`,
+        options: [
+          `nhiệt dung riêng của các vật.`,
+          `nội năng của các vật.`,
+          `khối lượng của các vật.`,
+          `trọng lượng của các vật.`
+        ],
+        correct: 1,
+        explanation: `Quá trình truyền nhiệt giữa hai vật có nhiệt độ khác nhau làm thay đổi nội năng của các vật. Chọn B.`
+      },
+      {
+        id: 7,
+        part: 'part1',
+        partLabel: `Phần I · Câu 7`,
+        topicKey: 'state',
+        topicLabel: `Hiện tượng đông đặc`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Tằm nhả tơ để tạo kén. Tơ tằm được hình thành từ một loại protein ở dạng lỏng do cơ thể con tằm tiết ra. Khi tiếp xúc với không khí, protein này chuyển thành sợi tơ rắn. Hiện tượng trên thể hiện sự chuyển thể nào của protein?`,
+        options: [`Sự nóng chảy.`, `Sự đông đặc.`, `Sự bay hơi.`, `Sự ngưng tụ.`],
+        correct: 1,
+        explanation: `Protein chuyển từ dạng lỏng sang sợi tơ dạng rắn là quá trình đông đặc. Chọn B.`
+      },
+      {
+        id: 8,
+        part: 'part1',
+        partLabel: `Phần I · Câu 8`,
+        topicKey: 'state',
+        topicLabel: `Nhiệt độ sôi & Áp suất`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Chọn đáp án sai. Sử dụng một thiết bị có công suất không đổi để đun nước tới nhiệt độ sôi. Nếu chỉ giảm áp suất bề mặt nước thì`,
+        options: [
+          `nhiệt lượng cung cấp cho nước không đổi.`,
+          `nhiệt độ sôi thay đổi.`,
+          `nội năng của hệ tiếp tục tăng lên.`,
+          `nước tiếp tục hóa hơi.`
+        ],
+        correct: 0,
+        explanation: `Khi giảm áp suất bề mặt nước, nhiệt độ sôi của nước giảm xuống nên nhiệt lượng cần cung cấp để đun nước tới nhiệt độ sôi sẽ giảm (hoặc nếu tiếp tục đun với công suất không đổi thì nhiệt lượng cung cấp Q = Pt tăng dần theo thời gian chứ không giữ không đổi), đồng thời nước tiếp tục hóa hơi và nội năng của hệ tiếp tục tăng. Chọn A.`
+      },
+      {
+        id: 9,
+        part: 'part1',
+        partLabel: `Phần I · Câu 9`,
+        topicKey: 'heat',
+        topicLabel: `Nhiệt hóa hơi riêng`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Điều nào sau đây là sai khi nói về sự sôi?`,
+        options: [
+          `Trong quá trình sôi, nhiệt độ của chất lỏng không đổi.`,
+          `Tại nhiệt độ sôi, có sự chuyển từ thể lỏng sang thể khí.`,
+          `Nhiệt hoá hơi riêng tỉ lệ nghịch với khối lượng chất lỏng đã biến thành hơi.`,
+          `Đơn vị của nhiệt hoá hơi riêng là J/kg.`
+        ],
+        correct: 2,
+        explanation: `Nhiệt hóa hơi riêng L là đại lượng đặc trưng cho từng chất lỏng ở một nhiệt độ nhất định, không phụ thuộc vào khối lượng chất lỏng đã hóa hơi. Chọn C.`
+      },
+      {
+        id: 10,
+        part: 'part1',
+        partLabel: `Phần I · Câu 10`,
+        topicKey: 'state',
+        topicLabel: `Cấu trúc chất lỏng`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Phát biểu nào sau đây là đúng khi nói về cấu trúc của chất lỏng?`,
+        options: [
+          `Trong chất lỏng các phân tử chuyển động hỗn loạn về mọi phía chiếm không gian bình chứa.`,
+          `Trong chất lỏng các phân tử dao động quanh vị trí cân bằng có thể dịch chuyển.`,
+          `Trong chất lỏng các phân tử rất xa nhau và lực tương tác phân tử rất yếu.`,
+          `Trong chất lỏng các phân tử sắp xếp có trật tự và dao động quanh vị trí cân bằng xác định.`
+        ],
+        correct: 1,
+        explanation: `Trong chất lỏng, các phân tử dao động xung quanh các vị trí cân bằng không cố định (có thể dịch chuyển). Chọn B.`
+      },
+      {
+        id: 11,
+        part: 'part1',
+        partLabel: `Phần I · Câu 11`,
+        topicKey: 'thermo',
+        topicLabel: `Biến thiên nội năng khi dãn nở đoạn nhiệt`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Khi một khối khí dãn nở và không trao đổi nhiệt với môi trường bên ngoài thì`,
+        options: [
+          `nội năng của khối khí tăng lên.`,
+          `áp suất của khối khí không đổi.`,
+          `nhiệt độ của khối khí không đổi.`,
+          `nội năng của khối khí giảm đi.`
+        ],
+        correct: 3,
+        explanation: `Khối khí không trao đổi nhiệt (Q = 0) và dãn nở thực hiện công (A < 0), theo định luật I nhiệt động lực học ΔU = A + Q = A < 0 nên nội năng của khối khí giảm đi. Chọn D.`
+      },
+      {
+        id: 12,
+        part: 'part1',
+        partLabel: `Phần I · Câu 12`,
+        topicKey: 'temp',
+        topicLabel: `Độ biến thiên nhiệt độ Kelvin`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Một học sinh sử dụng nhiệt kế để đo nhiệt độ phòng vào sáng sớm và giữa trưa thu được kết quả lần lượt là 22°C và 30°C. Nhiệt độ của phòng đã tăng thêm bao nhiêu Kelvin?`,
+        options: [`52 K.`, `265 K.`, `8 K.`, `281 K.`],
+        correct: 2,
+        explanation: `Độ tăng nhiệt độ trong thang Kelvin bằng độ tăng nhiệt độ trong thang Celsius: ΔT = 30 - 22 = 8 K. Chọn C.`
+      },
+      {
+        id: 13,
+        part: 'part1',
+        partLabel: `Phần I · Câu 13`,
+        topicKey: 'state',
+        topicLabel: `Sơ đồ chuyển thể của chất`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        visualHtml: SVG_P1_C13,
+        question: `Cho sơ đồ các hình thức chuyển thể như bên. Kết luận nào sau đây là đúng?`,
+        options: [
+          `(1) là quá trình nóng chảy.`,
+          `(2) là quá trình ngưng tụ.`,
+          `(2) là quá trình ngưng kết.`,
+          `(3) là quá trình ngưng tụ.`
+        ],
+        correct: 0,
+        explanation: `Theo chiều mũi tên trên sơ đồ: (1) từ Rắn sang Lỏng là nóng chảy, (2) từ Lỏng sang Khí là hóa hơi, (3) từ Khí sang Rắn là ngưng kết. Chọn A.`
+      },
+      {
+        id: 14,
+        part: 'part1',
+        partLabel: `Phần I · Câu 14`,
+        topicKey: 'heat',
+        topicLabel: `Định nghĩa nhiệt dung riêng`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Đại lượng vật lí nào sau đây bằng nhiệt lượng cần truyền để làm cho 1 kg chất nóng lên thêm 1°C?`,
+        options: [`Nhiệt nóng chảy riêng.`, `Nhiệt hóa hơi riêng.`, `Nội năng của vật.`, `Nhiệt dung riêng.`],
+        correct: 3,
+        explanation: `Nhiệt lượng cần truyền để làm cho 1 kg chất nóng lên thêm 1°C (hoặc 1 K) là nhiệt dung riêng. Chọn D.`
+      },
+      {
+        id: 15,
+        part: 'part1',
+        partLabel: `Phần I · Câu 15`,
+        topicKey: 'exp',
+        topicLabel: `Dụng cụ thí nghiệm nhiệt dung riêng`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        visualHtml: SVG_P1_C15,
+        question: `Hình bên là các dụng cụ để đo nhiệt dung riêng của nước. Số (4) và (2) lần lượt là`,
+        options: [
+          `Nhiệt kế và Oát kế.`,
+          `Cân điện tử và nhiệt lượng kế.`,
+          `Biến thế nguồn và nhiệt lượng kế.`,
+          `Nhiệt lượng kế và oát kế.`
+        ],
+        correct: 3,
+        explanation: `Trong sơ đồ thí nghiệm đo nhiệt dung riêng của nước: (1) là biến thế nguồn, (2) là oát kế, (3) là nhiệt kế, (4) là bình nhiệt lượng kế. Chọn D.`
+      },
+      {
+        id: 16,
+        part: 'part1',
+        partLabel: `Phần I · Câu 16`,
+        topicKey: 'thermo',
+        topicLabel: `Khái niệm nhiệt lượng`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Phần năng lượng nhiệt truyền từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn được gọi là`,
+        options: [`nhiệt lượng.`, `nhiệt độ.`, `nhiệt năng.`, `nhiệt dung.`],
+        correct: 0,
+        explanation: `Phần năng lượng nhiệt truyền từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn được gọi là nhiệt lượng. Chọn A.`
+      },
+      {
+        id: 17,
+        part: 'part1',
+        partLabel: `Phần I · Câu 17`,
+        topicKey: 'state',
+        topicLabel: `Chuyển động Brown`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Chuyển động Brown có thể quan sát được trong môi trường`,
+        options: [
+          `chân không và chất rắn.`,
+          `chất rắn và chất lỏng.`,
+          `chất rắn và chất khí.`,
+          `chất lỏng và chất khí.`
+        ],
+        correct: 3,
+        explanation: `Chuyển động Brown quan sát được trong môi trường chất lỏng và chất khí. Chọn D.`
+      },
+      {
+        id: 18,
+        part: 'part1',
+        partLabel: `Phần I · Câu 18`,
+        topicKey: 'temp',
+        topicLabel: `Hai mốc thang nhiệt độ Kelvin`,
+        timeLimit: 120,
+        maxScore: 0.25,
+        question: `Cặp nhiệt độ được chọn làm mốc trong thang đo nhiệt độ Kelvin là`,
+        options: [
+          `độ không tuyệt đối và nhiệt độ nước đóng băng.`,
+          `độ không tuyệt đối và nhiệt độ điểm ba của nước.`,
+          `nhiệt độ nước đóng băng và nhiệt độ sôi của nước tinh khiết.`,
+          `nhiệt độ nước đóng băng và nhiệt độ điểm ba của nước.`
+        ],
+        correct: 1,
+        explanation: `Hai mốc nhiệt độ trong thang đo Kelvin là độ không tuyệt đối (0 K) và nhiệt độ điểm ba của nước (273,16 K). Chọn B.`
+      },
+
+      // === PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (4 CÂU — TỐI ĐA 1,0 ĐIỂM/CÂU — 10 PHÚT / 2,5P MỖI Ý) ===
+      {
+        id: 19,
+        part: 'part2',
+        partLabel: `Phần II · Câu 1`,
+        topicKey: 'exp',
+        topicLabel: `Thí nghiệm khảo sát công suất tản nhiệt`,
+        timeLimit: 600,
+        maxScore: 1.0,
+        visualHtml: SVG_P2_C1,
+        contextHtml: `<strong>Tiến trình thí nghiệm:</strong> Khi tìm hiểu về quá trình tản nhiệt, một nhóm học sinh cho rằng: <em>Công suất tản nhiệt từ vật ra môi trường tỷ lệ thuận với độ chênh lệch nhiệt độ giữa chúng.</em><br>
+        • <strong>Bước 1:</strong> Bố trí thí nghiệm như hình vẽ, điện trở R chìm hoàn toàn trong nước. Ban đầu khóa K ngắt, nhiệt kế chỉ t<sub>0</sub>.<br>
+        • <strong>Bước 2:</strong> Đóng khóa K, điều chỉnh công suất đủ nhỏ để nước không sôi. Với công suất điện P nhất định, nhiệt độ nước tăng đến giá trị ổn định t. Ghi lại P và t.<br>
+        • <strong>Bước 3:</strong> Lặp lại thí nghiệm với các giá trị công suất khác nhau. Coi nhiệt độ môi trường không đổi, bỏ qua sự bay hơi của nước và điện trở dây nối.`,
+        question: `Dựa vào thí nghiệm trên, hãy xét tính Đúng hoặc Sai của các phát biểu sau:`,
+        statements: [
+          `a) Trong suốt quá trình thực hiện thí nghiệm ở bước 2, nội năng của nước liên tục tăng lên.`,
+          `b) Nhiệt lượng hao phí ra môi trường chỉ phụ thuộc vào độ chênh lệch nhiệt độ giữa nước và môi trường.`,
+          `c) Nhiệt lượng tỏa ra trên điện trở trong thời gian thực hiện thí nghiệm ở bước 2 đúng bằng công của lực điện thực hiện khi di chuyển điện tích trong mạch điện qua điện trở R trong thời gian đó.`,
+          `d) Nhóm vẽ đồ thị biểu diễn sự phụ thuộc của Δt = t - t<sub>0</sub> vào P. Nếu đồ thị sau khi xử lí có dạng là đường thẳng đi qua gốc tọa độ thì nhận định ban đầu của nhóm là đúng.`
+        ],
+        correctBools: [false, false, true, true],
+        explanation: `• <strong>a) Sai:</strong> Trong giai đoạn nhiệt độ t giữ ổn định, nội năng của nước giữ không đổi chứ không tiếp tục tăng.<br>• <strong>b) Sai:</strong> Công suất tản nhiệt mới phụ thuộc vào độ chênh lệch nhiệt độ giữa nước và môi trường, còn nhiệt lượng hao phí ra môi trường còn phụ thuộc vào thời gian truyền nhiệt.<br>• <strong>c) Đúng:</strong> Vì đoạn mạch trong bình chỉ chứa điện trở thuần R, toàn bộ công của lực điện chuyển hóa hoàn toàn thành nhiệt lượng tỏa ra trên R.<br>• <strong>d) Đúng:</strong> Khi nhiệt độ ổn định ở giá trị t, công suất tản nhiệt bằng công suất điện P; nếu đồ thị Δt = t - t<sub>0</sub> theo P là đường thẳng đi qua gốc tọa độ thì P<sub>tản</sub> = P ∼ Δt, chứng tỏ nhận định ban đầu là đúng.`
+      },
+      {
+        id: 20,
+        part: 'part2',
+        partLabel: `Phần II · Câu 2`,
+        topicKey: 'exp',
+        topicLabel: `Thí nghiệm xác định nhiệt hóa hơi riêng`,
+        timeLimit: 600,
+        maxScore: 1.0,
+        visualHtml: SVG_P2_C2,
+        contextHtml: `<strong>Tiến trình thí nghiệm:</strong> Một nhóm học sinh tiến hành thí nghiệm xác định nhiệt hoá hơi riêng L của nước tinh khiết ở áp suất tiêu chuẩn. Dây điện trở làm nóng nước trong một nhiệt lượng kế (đã mở nắp) đặt trên đĩa cân. Khi nước sôi:<br>
+        • <strong>Bước 1:</strong> Điều chỉnh biến áp nguồn để dây điện trở cung cấp công suất P trong thời gian t thì thấy số chỉ trên cân giảm đi một lượng là m.<br>
+        • <strong>Bước 2:</strong> Tiếp tục điều chỉnh biến áp nguồn để dây điện trở cung cấp công suất P' > P trong thời gian t tiếp theo thì thấy số chỉ trên cân giảm đi một lượng m' kể từ thời điểm ban đầu.`,
+        question: `Xét tính Đúng hoặc Sai của các phát biểu sau:`,
+        statements: [
+          `a) Nhiệt độ sôi của nước trong thí nghiệm chính là một mốc trong thang nhiệt độ Celsius.`,
+          `b) Sự sôi là sự phân li phân tử nước (H<sub>2</sub>O) thành khí oxygen (O<sub>2</sub>) và hydrogen (H<sub>2</sub>) đồng thời xảy ra ở bên trong và trên bề mặt của chất lỏng.`,
+          `c) Trong quá trình nước trong nhiệt lượng kế sôi thì nhiệt độ của nước không đổi.`,
+          `d) Nhiệt hóa hơi riêng trong thí nghiệm nói trên được xác định bằng biểu thức L = [(P' - P).t] / (m' - 2m).`
+        ],
+        correctBools: [true, false, true, true],
+        explanation: `• <strong>a) Đúng:</strong> Thang nhiệt độ Celsius chọn hai mốc là nhiệt độ đóng băng (0°C) và nhiệt độ sôi (100°C) của nước tinh khiết ở áp suất tiêu chuẩn 1 atm.<br>• <strong>b) Sai:</strong> Sự sôi là quá trình chuyển từ thể lỏng sang thể khí (hơi nước H<sub>2</sub>O) xảy ra cả ở bên trong và trên bề mặt chất lỏng, không phải phản ứng phân li hóa học.<br>• <strong>c) Đúng:</strong> Trong suốt quá trình nước đang sôi, nhiệt độ của nước không đổi.<br>• <strong>d) Đúng:</strong> Trong thời gian t ở bước 1: (P - P<sub>hp</sub>)t = L.m. Trong thời gian t tiếp theo ở bước 2, khối lượng nước hóa hơi thêm là m' - m nên: (P' - P<sub>hp</sub>)t = L(m' - m). Trừ vế theo vế thu được: (P' - P)t = L(m' - 2m) ⇒ L = [(P' - P).t] / (m' - 2m).`
+      },
+      {
+        id: 21,
+        part: 'part2',
+        partLabel: `Phần II · Câu 3`,
+        topicKey: 'temp',
+        topicLabel: `Thí nghiệm cân bằng nhiệt nhiều lần`,
+        timeLimit: 600,
+        maxScore: 1.0,
+        contextHtml: `<strong>Mô tả thí nghiệm:</strong> Cho hai miếng kim loại A và B giống hệt nhau, có cùng nhiệt độ, cùng thể tích và làm từ cùng một loại kim loại:<br>
+        • <strong>Lần 1:</strong> Nhúng A vào một nhiệt lượng kế đựng nước, nhiệt độ nước giảm xuống. Khi hệ cân bằng nhiệt thì lấy A ra khỏi nhiệt lượng kế.<br>
+        • <strong>Lần 2:</strong> Nhúng B vào nhiệt lượng kế đựng nước nói trên, nhiệt độ nước tiếp tục giảm xuống đến khi cân bằng nhiệt thì lấy B ra khỏi nhiệt lượng kế.<br>
+        <em>Bỏ qua sự trao đổi nhiệt lượng với môi trường và nhiệt lượng kế.</em>`,
+        question: `Xét tính Đúng hoặc Sai của các phát biểu sau:`,
+        statements: [
+          `a) Tổng nhiệt lượng mà A và B thu được bằng tổng nhiệt lượng mà nước đã tỏa ra.`,
+          `b) Nhiệt độ của A sau khi lấy ra khỏi nhiệt lượng kế cao hơn nhiệt độ ban đầu của B.`,
+          `c) Nhiệt lượng mà A nhận được từ nước nhiều hơn nhiệt lượng mà B nhận được từ nước.`,
+          `d) Tổng độ tăng nhiệt độ của A và B bằng tổng độ giảm nhiệt độ của nước trong nhiệt lượng kế trong hai lần nhúng.`
+        ],
+        correctBools: [true, true, true, false],
+        explanation: `• <strong>a) Đúng:</strong> Theo định luật bảo toàn năng lượng, tổng nhiệt lượng mà A và B thu vào bằng tổng nhiệt lượng mà nước tỏa ra sau hai lần nhúng.<br>• <strong>b) Đúng:</strong> Khi nhúng A vào nước, nhiệt độ nước giảm chứng tỏ nước truyền nhiệt cho A; do đó nhiệt độ cân bằng của A khi lấy ra cao hơn nhiệt độ ban đầu của A (cũng chính là nhiệt độ ban đầu của B).<br>• <strong>c) Đúng:</strong> Ở lần nhúng thứ hai, nhiệt độ ban đầu của nước đã giảm thấp hơn so với lần 1 nên độ chênh lệch nhiệt độ giữa nước và B nhỏ hơn, dẫn đến nhiệt lượng B nhận được ít hơn A.<br>• <strong>d) Sai:</strong> Ta có m<sub>k</sub>c<sub>k</sub>(Δt<sub>A</sub> + Δt<sub>B</sub>) = m<sub>n</sub>c<sub>n</sub>(Δt<sub>n1</sub> + Δt<sub>n2</sub>), tổng độ tăng nhiệt độ của A và B chỉ bằng tổng độ giảm nhiệt độ của nước khi m<sub>k</sub>c<sub>k</sub> = m<sub>n</sub>c<sub>n</sub>.`
+      },
+      {
+        id: 22,
+        part: 'part2',
+        partLabel: `Phần II · Câu 4`,
+        topicKey: 'heat',
+        topicLabel: `Vai trò nhiệt dung riêng của nước`,
+        timeLimit: 600,
+        maxScore: 1.0,
+        question: `Nước là chất có nhiệt dung riêng lớn hơn nhiều so với các chất lỏng thông thường khác. Nhờ đó nước có vai trò quan trọng đối với đời sống con người. Xét tính Đúng hoặc Sai của các mệnh đề sau:`,
+        statements: [
+          `a) Nước hấp thụ hoặc tỏa ra một nhiệt lượng lớn mà chỉ thay đổi nhiệt độ không đáng kể.`,
+          `b) Nước biển nóng lên hoặc nguội đi chậm hơn so với các vùng xung quanh, do đó các đảo và các vùng đất ven biển có khí hậu tương đối ôn hòa, thích hợp với con người.`,
+          `c) Nước thường được dùng trong các thiết bị làm mát của động cơ nhiệt.`,
+          `d) Vì nhiệt dung riêng của nước lớn hơn nhiều nhiệt dung riêng của đất nên ban ngày có gió mát thổi từ đất liền ra biển.`
+        ],
+        correctBools: [true, true, true, false],
+        explanation: `• <strong>a) Đúng:</strong> Vì nhiệt dung riêng c của nước rất lớn nên theo công thức Δt = Q / (mc), nước có thể hấp thụ hoặc tỏa ra nhiệt lượng Q lớn mà độ biến thiên nhiệt độ Δt rất nhỏ.<br>• <strong>b) Đúng:</strong> Do nước biển nóng lên và nguội đi chậm hơn đất liền nên các đảo và vùng ven biển có biên độ nhiệt ngày đêm và theo mùa nhỏ, khí hậu ôn hòa.<br>• <strong>c) Đúng:</strong> Nhờ nhiệt dung riêng lớn, nước thu được nhiều nhiệt lượng từ động cơ mà không bị tăng nhiệt độ quá nhanh nên thường dùng làm chất làm mát.<br>• <strong>d) Sai:</strong> Ban ngày đất liền nóng lên nhanh hơn nước biển, không khí trên đất liền nóng lên bốc lên cao làm áp suất giảm, do đó gió mát thổi từ biển vào đất liền (ban đêm gió mới thổi từ đất liền ra biển).`
+      },
+
+      // === PHẦN III: TRẮC NGHIỆM TRẢ LỜI NGẮN (6 CÂU — 0,25 ĐIỂM/CÂU — 5 PHÚT) ===
+      {
+        id: 23,
+        part: 'part3',
+        partLabel: `Phần III · Câu 1`,
+        topicKey: 'heat',
+        topicLabel: `Điện năng tiêu thụ & Hiệu suất ấm điện`,
+        timeLimit: 300,
+        maxScore: 0.25,
+        question: `Đun sôi nước bằng ấm điện có hiệu suất đun nóng là 90%. Biết nhiệt dung riêng của nước là 4200 J/(kg.K). Nếu nhiệt độ của nước vào mùa đông thấp hơn nhiệt độ của nước vào mùa hè là 10°C thì ấm điện vào mùa đông sẽ tiêu thụ nhiều điện hơn so với mùa hè bao nhiêu kilô Jun (kJ) để đun sôi 2,0 kg nước từ nhiệt độ môi trường? (Kết quả làm tròn đến hàng đơn vị)`,
+        acceptedAnswers: ['93', '93,0', '93.0'],
+        displayAnswer: `93`,
+        explanation: `Nhiệt lượng có ích cần cung cấp thêm để đun m = 2,0 kg nước vào mùa đông so với mùa hè là:<br>ΔQ<sub>ích</sub> = m.c.Δt = 2,0 × 4200 × 10 = 84.000 J = 84 kJ.<br>Điện năng ấm tiêu thụ nhiều hơn vào mùa đông (với hiệu suất H = 90%) là:<br>ΔA = ΔQ<sub>ích</sub> / H = 84 / 0,9 ≈ 93,33 kJ ≈ <strong>93</strong> kJ.`
+      },
+      {
+        id: 24,
+        part: 'part3',
+        partLabel: `Phần III · Câu 2`,
+        topicKey: 'temp',
+        topicLabel: `Bài toán cân bằng nhiệt dòng chảy`,
+        timeLimit: 300,
+        maxScore: 0.25,
+        question: `Nước nóng ở nhiệt độ không đổi chảy đều vào bể tắm có sẵn nước lạnh. Giả sử sự cân bằng nhiệt xảy ra ngay sau khi nước nóng chảy vào bể và bỏ qua sự trao đổi nhiệt với môi trường xung quanh. Sau một phút, nhiệt độ của nước trong bể tăng thêm 1,8°C so với ban đầu. Sau ba phút, nhiệt độ của nước trong bể tăng thêm 5,0°C so với ban đầu. Sau bao nhiêu phút thì nhiệt độ của nước trong bể tăng thêm 10,0°C so với ban đầu? (Kết quả làm tròn đến hàng phần mười)`,
+        acceptedAnswers: ['6,9', '6.9'],
+        displayAnswer: `6,9`,
+        explanation: `Gọi C là nhiệt dung của lượng nước lạnh ban đầu ở nhiệt độ t<sub>0</sub>, m là khối lượng nước nóng ở nhiệt độ t<sub>n</sub> chảy vào bể trong mỗi phút.<br>Phương trình cân bằng nhiệt sau 1 phút, 3 phút và τ phút lần lượt là:<br>• mc(t<sub>n</sub> - t<sub>0</sub> - 1,8) = C × 1,8<br>• 3mc(t<sub>n</sub> - t<sub>0</sub> - 5,0) = C × 5,0<br>• τmc(t<sub>n</sub> - t<sub>0</sub> - 10,0) = C × 10,0<br>Từ hai phương trình đầu rút ra: (t<sub>n</sub> - t<sub>0</sub> - 1,8)/1,8 = 3(t<sub>n</sub> - t<sub>0</sub> - 5,0)/5,0 ⇒ t<sub>n</sub> - t<sub>0</sub> = 45°C.<br>Thay vào phương trình thứ ba: τ(45 - 10)/10 = (45 - 1,8)/1,8 = 24 ⇒ τ = 240 / 35 ≈ 6,86 phút ≈ <strong>6,9</strong> phút.`
+      },
+      {
+        id: 25,
+        part: 'part3',
+        partLabel: `Phần III · Câu 3`,
+        topicKey: 'heat',
+        topicLabel: `Tính nhiệt hóa hơi riêng của rượu`,
+        timeLimit: 300,
+        maxScore: 0.25,
+        question: `Đun nóng một mẫu rượu trên bếp có công suất 45 W cho đến khi sôi. Khi sôi khối lượng rượu giảm đi với tốc độ 2,3 g mỗi phút. Cho rằng 80% năng lượng do bếp cung cấp được truyền sang rượu. Nhiệt hóa hơi riêng của rượu là X.10<sup>5</sup> J/kg. Giá trị của X bằng bao nhiêu? (Kết quả làm tròn đến hàng phần mười)`,
+        acceptedAnswers: ['9,4', '9.4'],
+        displayAnswer: `9,4`,
+        explanation: `Trong mỗi phút (t = 60 s), khối lượng rượu hóa hơi là m = 2,3 g = 2,3.10<sup>-3</sup> kg.<br>Nhiệt lượng rượu nhận được từ bếp trong 1 phút là: Q = H.P.t = 0,8 × 45 × 60 = 2160 J.<br>Nhiệt hóa hơi riêng của rượu là: L = Q / m = 2160 / (2,3.10<sup>-3</sup>) ≈ 9,39.10<sup>5</sup> J/kg ≈ 9,4.10<sup>5</sup> J/kg.<br>Vậy X = <strong>9,4</strong>.`
+      },
+      {
+        id: 26,
+        part: 'part3',
+        partLabel: `Phần III · Câu 4`,
+        topicKey: 'temp',
+        topicLabel: `Hiệu chuẩn thang chia nhiệt kế`,
+        timeLimit: 300,
+        maxScore: 0.25,
+        question: `Một nhiệt kế hoạt động dựa trên sự nở dài của chất lỏng, sau một thời gian sử dụng bị mờ vạch chia độ nên một học sinh in 101 vạch cách đều nhau rồi dán lên nhiệt kế. Học sinh đánh dấu vạch đầu ứng với 0°C, vạch cuối ứng với 100°C. Để kiểm tra tính chính xác của nhiệt kế, học sinh đã nhúng nhiệt kế vào nước đá đang tan và nước đang sôi (ở cùng áp suất 1 atm) thì nhiệt kế chỉ 3°C và 97°C. Để được một nhiệt kế chính xác, học sinh đó cần in các vạch đó co lại x% so với thiết kế ban đầu. Xác định x? (Kết quả làm tròn đến hàng đơn vị)`,
+        acceptedAnswers: ['6', '6,0', '6.0'],
+        displayAnswer: `6`,
+        explanation: `Thiết kế ban đầu gồm 101 vạch ứng với 100 khoảng chia đều nhau từ 0°C đến 100°C, gọi chiều dài thang chia ban đầu là L<sub>0</sub> = 100Δl.<br>Khoảng dịch chuyển thực tế của cột chất lỏng từ 0°C (nước đá đang tan) đến 100°C (nước đang sôi) nằm từ vạch 3 đến vạch 97, ứng với chiều dài L' = (97 - 3)Δl = 94Δl.<br>Phần trăm cần in co các vạch lại so với thiết kế ban đầu để nhiệt kế chỉ chính xác là:<br>x% = [(L<sub>0</sub> - L') / L<sub>0</sub>] × 100% = [(100 - 94) / 100] × 100% = 6% ⇒ x = <strong>6</strong>.`
+      },
+      {
+        id: 27,
+        part: 'part3',
+        partLabel: `Phần III · Câu 5`,
+        topicKey: 'heat',
+        topicLabel: `Thời gian đun sôi ấm nước`,
+        timeLimit: 300,
+        maxScore: 0.25,
+        question: `Một ấm nước làm bằng kim loại có khối lượng 300 g, khối lượng riêng của nước là 1 kg/lít, nhiệt dung riêng của nước và kim loại lần lượt là 4200 J/(kg.K) và 880 J/(kg.K). Ấm nước được cung cấp nhiệt bởi một bếp điện có công suất không đổi. Bỏ qua sự mất nhiệt của ấm ra môi trường. Để đun sôi 1,5 lít nước cần thời gian t<sub>1</sub> = 3,0 phút. Nếu dùng bếp trên để đun 2,0 lít nước trong cùng điều kiện thì sau bao nhiêu phút nước sẽ sôi (làm tròn kết quả đến chữ số hàng phần trăm)?`,
+        acceptedAnswers: ['3,96', '3.96'],
+        displayAnswer: `3,96`,
+        explanation: `Nhiệt lượng bếp cung cấp để đun sôi ấm và nước tỉ lệ thuận với thời gian đun t:<br>P.t = (m<sub>k</sub>c<sub>k</sub> + m<sub>n</sub>c<sub>n</sub>)ΔT.<br>Với m<sub>k</sub> = 0,3 kg, m<sub>n1</sub> = 1,5 kg, m<sub>n2</sub> = 2,0 kg, lập tỉ số thời gian đun trong hai trường hợp:<br>t<sub>2</sub> / t<sub>1</sub> = (m<sub>k</sub>c<sub>k</sub> + m<sub>n2</sub>c<sub>n</sub>) / (m<sub>k</sub>c<sub>k</sub> + m<sub>n1</sub>c<sub>n</sub>) ⇒ t<sub>2</sub> / 3,0 = (0,3 × 880 + 2,0 × 4200) / (0,3 × 880 + 1,5 × 4200) = 8664 / 6564 ⇒ t<sub>2</sub> ≈ 3,96 phút.`
+      },
+      {
+        id: 28,
+        part: 'part3',
+        partLabel: `Phần III · Câu 6`,
+        topicKey: 'thermo',
+        topicLabel: `Tính độ biến thiên nội năng khí nén`,
+        timeLimit: 300,
+        maxScore: 0.25,
+        question: `Người ta thực hiện công 200 J để nén khí trong một xilanh. Biết khí truyền ra môi trường xung quanh nhiệt lượng 40 J. Độ biến thiên nội năng của khí là bao nhiêu Jun (Kết quả làm tròn đến hàng đơn vị)?`,
+        acceptedAnswers: ['160', '160,0', '160.0'],
+        displayAnswer: `160`,
+        explanation: `Người ta thực hiện công nén khí nên khí nhận công A = +200 J; khí truyền nhiệt ra môi trường xung quanh nên Q = -40 J.<br>Độ biến thiên nội năng của khối khí là: ΔU = A + Q = 200 + (-40) = <strong>160</strong> J.`
+      }
+    ];
+
+    const TOPIC_BUCKETS = {
+      state: { statId: 'topic-stat-state', barId: 'topic-bar-state' },
+      thermo: { statId: 'topic-stat-thermo', barId: 'topic-bar-thermo' },
+      temp: { statId: 'topic-stat-temp', barId: 'topic-bar-temp' },
+      heat: { statId: 'topic-stat-heat', barId: 'topic-bar-heat' },
+      exp: { statId: 'topic-stat-exp', barId: 'topic-bar-exp' }
+    };
+
+    const STORAGE_KEY = 'vatly12_chuyen_lhp_ninhbinh_lan1_v1';
+
+    let appState = {
+      mode: 'all',
+      timerMode: 'unlimited', // 'unlimited' | 'question' | 'subitem'
+      soundEnabled: true,
+      autoSpeech: false,
+      studentName: '',
+      studentClass: '',
+      activeQuestions: [],
+      currentIndex: 0,
+      answers: {},
+      tfDraft: {},
+      tfLocked: {},
+      activeSubIdx: 0,
+      totalScore: 0,
+      streak: 0,
+      bestStreak: 0,
+      timeLeft: 120,
+      currentLimit: 120,
+      questionElapsed: 0,
+      timerHandle: null,
+      reviewFilter: 'all',
+      leaderboard: [],
+      latestEntryId: null,
+      summaryRecorded: false
+    };
+
+    let audioCtx = null;
+    let fireworksAnimId = null;
+    let fireworksParticles = [];
+    let fireworksBurstTimer = null;
+
+    window.addEventListener('DOMContentLoaded', function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      loadPersistedState();
+      buildActiveQuiz(appState.mode, false);
+    });
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved && typeof saved === 'object') {
+          if (typeof saved.studentName === 'string') {
+            appState.studentName = saved.studentName;
+            const nameEl = document.getElementById('student-name');
+            if (nameEl) nameEl.value = saved.studentName;
+          }
+          if (typeof saved.studentClass === 'string') {
+            appState.studentClass = saved.studentClass;
+            const classEl = document.getElementById('student-class');
+            if (classEl) classEl.value = saved.studentClass;
+          }
+          if (Array.isArray(saved.leaderboard)) appState.leaderboard = saved.leaderboard;
+          if (typeof saved.soundEnabled === 'boolean') appState.soundEnabled = saved.soundEnabled;
+          if (['unlimited', 'question', 'subitem'].includes(saved.timerMode)) appState.timerMode = saved.timerMode;
+          if (typeof saved.autoSpeech === 'boolean') appState.autoSpeech = saved.autoSpeech;
+        }
+      } catch (e) {}
+      syncToggleButtonsUI();
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: appState.studentName,
+          studentClass: appState.studentClass,
+          soundEnabled: appState.soundEnabled,
+          timerMode: appState.timerMode,
+          autoSpeech: appState.autoSpeech,
+          leaderboard: appState.leaderboard.slice(0, 50)
+        }));
+      } catch (e) {}
+    }
+
+    function saveStudentDraft() {
+      const nameEl = document.getElementById('student-name');
+      const classEl = document.getElementById('student-class');
+      if (nameEl) appState.studentName = nameEl.value.trim();
+      if (classEl) appState.studentClass = classEl.value.trim();
+      persistState();
+    }
+
+    function setMode(mode) {
+      appState.mode = mode;
+      ['all', 'part1', 'part2', 'part3'].forEach(function (m) {
+        const btn = document.getElementById('mode-' + m);
+        if (btn) btn.classList.toggle('active', m === mode);
+      });
+      buildActiveQuiz(mode, true);
+    }
+
+    function startQuizFromCurrentMode() {
+      stopSpeech();
+      stopFireworks();
+      buildActiveQuiz(appState.mode, true);
+    }
+
+    function buildActiveQuiz(mode, showWorkspace) {
+      stopTimer();
+      stopSpeech();
+      if (mode === 'all') {
+        appState.activeQuestions = QUESTION_BANK.slice();
+      } else {
+        appState.activeQuestions = QUESTION_BANK.filter(function (q) {
+          return q.part === mode;
+        });
+      }
+      appState.currentIndex = 0;
+      appState.answers = {};
+      appState.tfDraft = {};
+      appState.tfLocked = {};
+      appState.activeSubIdx = 0;
+      appState.totalScore = 0;
+      appState.streak = 0;
+      appState.bestStreak = 0;
+      appState.summaryRecorded = false;
+      appState.latestEntryId = null;
+
+      if (showWorkspace) {
+        const ws = document.getElementById('quiz-workspace');
+        const sum = document.getElementById('summary-section');
+        if (ws) ws.classList.remove('hidden');
+        if (sum) sum.classList.remove('visible');
+      }
+
+      renderQuestionMap();
+      renderCurrentQuestion();
+      updateKpiStrip();
+    }
+
+    function renderQuestionMap() {
+      const grid = document.getElementById('q-dots-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      appState.activeQuestions.forEach(function (q, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'q-dot';
+        const ans = appState.answers[q.id];
+        if (idx === appState.currentIndex) btn.classList.add('current');
+        if (ans) {
+          btn.classList.add(ans.isFullCorrect ? 'answered-correct' : 'answered-wrong');
+        }
+        btn.setAttribute('aria-label', `Chuyển tới câu ${idx + 1}`);
+        btn.onclick = function () { jumpToQuestion(idx); };
+
+        const numSpan = document.createElement('span');
+        numSpan.textContent = String(idx + 1);
+        const barSpan = document.createElement('span');
+        barSpan.className = 'tier-bar tier-' + q.part;
+        btn.appendChild(numSpan);
+        btn.appendChild(barSpan);
+        grid.appendChild(btn);
+      });
+    }
+
+    function jumpToQuestion(index) {
+      if (index < 0 || index >= appState.activeQuestions.length) return;
+      stopTimer();
+      stopSpeech();
+      appState.currentIndex = index;
+      renderQuestionMap();
+      renderCurrentQuestion();
+      updateKpiStrip();
+    }
+
+    function renderCurrentQuestion() {
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (!q) return;
+
+      const levelBadge = document.getElementById('q-level-badge');
+      const stemBadge = document.getElementById('q-stem-badge');
+      const contextBox = document.getElementById('q-context-box');
+      const visualBox = document.getElementById('q-visual-box');
+      const qText = document.getElementById('q-text');
+      const feedbackPanel = document.getElementById('feedback-panel');
+      const speechStatus = document.getElementById('speech-status');
+
+      const mcqGrid = document.getElementById('options-grid');
+      const tfGrid = document.getElementById('tf-grid');
+      const tfSubmitWrap = document.getElementById('tf-submit-wrap');
+      const shortBox = document.getElementById('short-answer-box');
+
+      if (speechStatus) speechStatus.textContent = '';
+
+      if (levelBadge) {
+        levelBadge.textContent = `${q.partLabel} (Tối đa ${q.maxScore.toFixed(2)} đ)`;
+        levelBadge.className = 'level-pill level-' + q.part;
+      }
+      if (stemBadge) stemBadge.textContent = q.topicLabel;
+
+      if (contextBox) {
+        if (q.contextHtml) {
+          contextBox.innerHTML = q.contextHtml;
+          contextBox.classList.remove('hidden');
+        } else {
+          contextBox.innerHTML = '';
+          contextBox.classList.add('hidden');
+        }
+      }
+
+      if (visualBox) {
+        if (q.visualHtml) {
+          visualBox.innerHTML = q.visualHtml;
+          visualBox.classList.remove('hidden');
+        } else {
+          visualBox.innerHTML = '';
+          visualBox.classList.add('hidden');
+        }
+      }
+
+      if (qText) {
+        qText.innerHTML = `${q.partLabel}: ${q.question}`;
+      }
+
+      const existingAns = appState.answers[q.id];
+
+      mcqGrid.classList.add('hidden');
+      tfGrid.classList.add('hidden');
+      tfSubmitWrap.classList.add('hidden');
+      shortBox.classList.add('hidden');
+
+      if (q.part === 'part1') {
+        mcqGrid.classList.remove('hidden');
+        for (let i = 0; i < 4; i++) {
+          const optBtn = document.getElementById('opt-' + i);
+          const optText = document.getElementById('opt-text-' + i);
+          const optIcon = document.getElementById('opt-icon-' + i);
+          optText.innerHTML = q.options[i];
+          optBtn.classList.remove('is-correct', 'is-wrong');
+          optIcon.innerHTML = '';
+
+          if (existingAns) {
+            optBtn.disabled = true;
+            if (i === q.correct) {
+              optBtn.classList.add('is-correct');
+              optIcon.innerHTML = `<i data-lucide="check-circle-2" width="20" height="20"></i>`;
+            } else if (i === existingAns.selected && !existingAns.isFullCorrect) {
+              optBtn.classList.add('is-wrong');
+              optIcon.innerHTML = `<i data-lucide="x-circle" width="20" height="20"></i>`;
+            }
+          } else {
+            optBtn.disabled = false;
+          }
+        }
+      } else if (q.part === 'part2') {
+        tfGrid.classList.remove('hidden');
+        if (!existingAns) tfSubmitWrap.classList.remove('hidden');
+        if (!appState.tfDraft[q.id]) appState.tfDraft[q.id] = [null, null, null, null];
+        if (!appState.tfLocked[q.id]) appState.tfLocked[q.id] = [false, false, false, false];
+        const draft = existingAns ? existingAns.userBools : appState.tfDraft[q.id];
+        const locked = appState.tfLocked[q.id];
+        const isSubMode = !existingAns && appState.timerMode === 'subitem';
+
+        tfGrid.innerHTML = '';
+        q.statements.forEach(function (stmt, idx) {
+          const row = document.createElement('div');
+          row.className = 'tf-row';
+          if (existingAns) {
+            const isItemOk = draft[idx] === q.correctBools[idx];
+            row.classList.add(isItemOk ? 'row-correct' : 'row-wrong');
+          } else if (isSubMode && idx === appState.activeSubIdx) {
+            row.style.borderColor = 'var(--primary)';
+            row.style.background = 'var(--surface-container-low)';
+          }
+
+          const stmtDiv = document.createElement('div');
+          stmtDiv.className = 'tf-statement';
+          const subTag = isSubMode
+            ? (idx === appState.activeSubIdx
+                ? ' <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--primary);color:#fff;font-size:0.75rem;font-weight:800;margin-left:6px;">Đang tính giờ ý này (2,5 phút)</span>'
+                : (locked[idx] ? ' <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--outline-variant);color:var(--on-surface);font-size:0.75rem;font-weight:700;margin-left:6px;">Đã khóa ý</span>' : ' <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--star-container);color:var(--on-star-container);font-size:0.75rem;font-weight:700;margin-left:6px;">Chờ tới lượt</span>'))
+            : '';
+          stmtDiv.innerHTML = stmt + subTag;
+
+          const choicesDiv = document.createElement('div');
+          choicesDiv.className = 'tf-choices';
+
+          const isRowDisabled = !!existingAns || (isSubMode && idx !== appState.activeSubIdx);
+
+          const btnTrue = document.createElement('button');
+          btnTrue.type = 'button';
+          btnTrue.className = 'tf-btn' + (draft[idx] === true ? ' selected-true' : '');
+          btnTrue.textContent = 'Đúng';
+          btnTrue.disabled = isRowDisabled;
+          btnTrue.onclick = function () { setTfChoice(q.id, idx, true); };
+
+          const btnFalse = document.createElement('button');
+          btnFalse.type = 'button';
+          btnFalse.className = 'tf-btn' + (draft[idx] === false ? ' selected-false' : '');
+          btnFalse.textContent = 'Sai';
+          btnFalse.disabled = isRowDisabled;
+          btnFalse.onclick = function () { setTfChoice(q.id, idx, false); };
+
+          choicesDiv.appendChild(btnTrue);
+          choicesDiv.appendChild(btnFalse);
+
+          if (existingAns) {
+            const ansBadge = document.createElement('span');
+            ansBadge.style.fontWeight = '800';
+            ansBadge.style.fontSize = '0.85rem';
+            ansBadge.style.marginLeft = '6px';
+            ansBadge.textContent = q.correctBools[idx] ? '(Đáp án: Đúng)' : '(Đáp án: Sai)';
+            choicesDiv.appendChild(ansBadge);
+          }
+
+          row.appendChild(stmtDiv);
+          row.appendChild(choicesDiv);
+          tfGrid.appendChild(row);
+        });
+      } else if (q.part === 'part3') {
+        shortBox.classList.remove('hidden');
+        const inputEl = document.getElementById('short-input-field');
+        const submitBtn = document.getElementById('btn-submit-short');
+        if (existingAns) {
+          inputEl.value = existingAns.userText || '';
+          inputEl.disabled = true;
+          submitBtn.disabled = true;
+        } else {
+          inputEl.value = '';
+          inputEl.disabled = false;
+          submitBtn.disabled = false;
+        }
+      }
+
+      if (feedbackPanel) {
+        if (existingAns) {
+          showFeedbackPanel(q, existingAns);
+        } else {
+          feedbackPanel.classList.remove('visible', 'correct', 'wrong');
+        }
+      }
+
+      const prevBtn = document.getElementById('btn-prev-question');
+      const nextBtn = document.getElementById('btn-next-question');
+      if (prevBtn) prevBtn.disabled = appState.currentIndex === 0;
+      if (nextBtn) {
+        const isLast = appState.currentIndex === appState.activeQuestions.length - 1;
+        nextBtn.innerHTML = isLast
+          ? `Xem Tổng Kết &amp; Bảng Điểm <i data-lucide="award" width="18" height="18" aria-hidden="true"></i>`
+          : `Câu tiếp theo <i data-lucide="arrow-right" width="17" height="17" aria-hidden="true"></i>`;
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (!existingAns) {
+        if (q.part === 'part2' && appState.timerMode === 'subitem') {
+          appState.activeSubIdx = 0;
+          appState.questionElapsed = 0;
+          startTimer(150);
+        } else {
+          appState.questionElapsed = 0;
+          startTimer(q.timeLimit);
+        }
+        if (appState.autoSpeech) speakCurrentQuestion();
+      } else {
+        updateTimerDisplay(Math.max(0, q.timeLimit - existingAns.timeSpent), q.timeLimit, true);
+      }
+    }
+
+    function formatSecondsMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    // Part 1 Handler
+    function selectMcqAnswer(optionIdx) {
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (!q || q.part !== 'part1' || appState.answers[q.id]) return;
+      stopTimer();
+
+      const isCorrect = optionIdx === q.correct;
+      const elapsed = Math.max(1, appState.questionElapsed);
+      const earned = isCorrect ? 0.25 : 0;
+
+      if (isCorrect) {
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        playCorrectSound();
+      } else {
+        appState.streak = 0;
+        playWrongSound();
+      }
+
+      appState.totalScore = Number((appState.totalScore + earned).toFixed(2));
+      appState.answers[q.id] = {
+        selected: optionIdx,
+        isFullCorrect: isCorrect,
+        scoreEarned: earned,
+        timeSpent: elapsed,
+        timedOut: false
+      };
+
+      renderQuestionMap();
+      renderCurrentQuestion();
+      updateKpiStrip();
+    }
+
+    // Part 2 Handlers
+    function setTfChoice(qId, stmtIdx, val) {
+      if (appState.answers[qId]) return;
+      if (!appState.tfDraft[qId]) appState.tfDraft[qId] = [null, null, null, null];
+      if (!appState.tfLocked[qId]) appState.tfLocked[qId] = [false, false, false, false];
+
+      if (appState.timerMode === 'subitem') {
+        if (stmtIdx !== appState.activeSubIdx) return;
+        appState.tfDraft[qId][stmtIdx] = val;
+        appState.tfLocked[qId][stmtIdx] = true;
+        if (appState.activeSubIdx < 3) {
+          appState.activeSubIdx += 1;
+          refreshPart2UiOnly();
+          startTimer(150);
+          return;
+        } else {
+          submitTfAnswer(true);
+          return;
+        }
+      }
+
+      appState.tfDraft[qId][stmtIdx] = val;
+      refreshPart2UiOnly();
+    }
+
+    function refreshPart2UiOnly() {
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (!q || q.part !== 'part2') return;
+      const tfGrid = document.getElementById('tf-grid');
+      const draft = appState.tfDraft[q.id] || [null, null, null, null];
+      const locked = appState.tfLocked[q.id] || [false, false, false, false];
+      const isSubMode = appState.timerMode === 'subitem';
+
+      tfGrid.innerHTML = '';
+      q.statements.forEach(function (stmt, idx) {
+        const row = document.createElement('div');
+        row.className = 'tf-row';
+        if (isSubMode && idx === appState.activeSubIdx) {
+          row.style.borderColor = 'var(--primary)';
+          row.style.background = 'var(--surface-container-low)';
+        }
+        const stmtDiv = document.createElement('div');
+        stmtDiv.className = 'tf-statement';
+        const subTag = isSubMode
+          ? (idx === appState.activeSubIdx
+              ? ' <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--primary);color:#fff;font-size:0.75rem;font-weight:800;margin-left:6px;">Đang tính giờ ý này (2,5 phút)</span>'
+              : (locked[idx] ? ' <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--outline-variant);color:var(--on-surface);font-size:0.75rem;font-weight:700;margin-left:6px;">Đã khóa ý</span>' : ' <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:var(--star-container);color:var(--on-star-container);font-size:0.75rem;font-weight:700;margin-left:6px;">Chờ tới lượt</span>'))
+          : '';
+        stmtDiv.innerHTML = stmt + subTag;
+
+        const choicesDiv = document.createElement('div');
+        choicesDiv.className = 'tf-choices';
+        const isRowDisabled = isSubMode && idx !== appState.activeSubIdx;
+
+        const btnTrue = document.createElement('button');
+        btnTrue.type = 'button';
+        btnTrue.className = 'tf-btn' + (draft[idx] === true ? ' selected-true' : '');
+        btnTrue.textContent = 'Đúng';
+        btnTrue.disabled = isRowDisabled;
+        btnTrue.onclick = function () { setTfChoice(q.id, idx, true); };
+
+        const btnFalse = document.createElement('button');
+        btnFalse.type = 'button';
+        btnFalse.className = 'tf-btn' + (draft[idx] === false ? ' selected-false' : '');
+        btnFalse.textContent = 'Sai';
+        btnFalse.disabled = isRowDisabled;
+        btnFalse.onclick = function () { setTfChoice(q.id, idx, false); };
+
+        choicesDiv.appendChild(btnTrue);
+        choicesDiv.appendChild(btnFalse);
+        row.appendChild(stmtDiv);
+        row.appendChild(choicesDiv);
+        tfGrid.appendChild(row);
+      });
+    }
+
+    function submitTfAnswer(allowPartialFromSubitem) {
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (!q || q.part !== 'part2' || appState.answers[q.id]) return;
+      const draft = appState.tfDraft[q.id] || [null, null, null, null];
+      if (!allowPartialFromSubitem && appState.timerMode !== 'subitem' && draft.some(function (v) { return v === null; })) {
+        const speechStatus = document.getElementById('speech-status');
+        if (speechStatus) speechStatus.textContent = `Vui lòng chọn Đúng hoặc Sai cho cả 4 ý a, b, c, d trước khi chốt đáp án!`;
+        return;
+      }
+
+      stopTimer();
+      let correctItems = 0;
+      for (let i = 0; i < 4; i++) {
+        if (draft[i] !== null && draft[i] === q.correctBools[i]) correctItems += 1;
+      }
+
+      const scoreMap = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+      const earned = scoreMap[correctItems] || 0;
+      const isFull = correctItems === 4;
+      const elapsed = Math.max(1, appState.questionElapsed);
+
+      if (isFull) {
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        playCorrectSound();
+      } else {
+        appState.streak = 0;
+        if (earned > 0) playCorrectSound(); else playWrongSound();
+      }
+
+      appState.totalScore = Number((appState.totalScore + earned).toFixed(2));
+      appState.answers[q.id] = {
+        userBools: draft.slice(),
+        correctItems: correctItems,
+        isFullCorrect: isFull,
+        scoreEarned: earned,
+        timeSpent: elapsed,
+        timedOut: false
+      };
+
+      renderQuestionMap();
+      renderCurrentQuestion();
+      updateKpiStrip();
+    }
+
+    // Part 3 Handler
+    function submitShortAnswer() {
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (!q || q.part !== 'part3' || appState.answers[q.id]) return;
+      const inputEl = document.getElementById('short-input-field');
+      const rawVal = (inputEl ? inputEl.value : '').trim();
+      if (!rawVal) {
+        const speechStatus = document.getElementById('speech-status');
+        if (speechStatus) speechStatus.textContent = `Vui lòng nhập đáp số vào ô trống trước khi kiểm tra!`;
+        return;
+      }
+
+      stopTimer();
+      const normalized = rawVal.replace(/\s+/g, '').replace(',', '.');
+      const isCorrect = q.acceptedAnswers.some(function (acc) {
+        return acc.replace(',', '.') === normalized || Number(acc.replace(',', '.')) === Number(normalized);
+      });
+      const elapsed = Math.max(1, appState.questionElapsed);
+      const earned = isCorrect ? 0.25 : 0;
+
+      if (isCorrect) {
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        playCorrectSound();
+      } else {
+        appState.streak = 0;
+        playWrongSound();
+      }
+
+      appState.totalScore = Number((appState.totalScore + earned).toFixed(2));
+      appState.answers[q.id] = {
+        userText: rawVal,
+        isFullCorrect: isCorrect,
+        scoreEarned: earned,
+        timeSpent: elapsed,
+        timedOut: false
+      };
+
+      renderQuestionMap();
+      renderCurrentQuestion();
+      updateKpiStrip();
+    }
+
+    function startTimer(limit) {
+      stopTimer();
+      appState.timeLeft = limit;
+      appState.currentLimit = limit;
+      updateTimerDisplay(limit, limit, false);
+
+      appState.timerHandle = setInterval(function () {
+        appState.questionElapsed += 1;
+        if (appState.timerMode === 'unlimited') {
+          updateTimerDisplay(appState.questionElapsed, limit, false);
+          return;
+        }
+        appState.timeLeft -= 1;
+        if (appState.timeLeft <= 5 && appState.timeLeft > 0) playCountdownTick(appState.timeLeft);
+        updateTimerDisplay(Math.max(0, appState.timeLeft), limit, false);
+        if (appState.timeLeft <= 0) {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (appState.timerHandle) {
+        clearInterval(appState.timerHandle);
+        appState.timerHandle = null;
+      }
+    }
+
+    function updateTimerDisplay(val, limit, frozen) {
+      const timerEl = document.getElementById('kpi-timer');
+      const barEl = document.getElementById('timer-bar');
+      if (!timerEl || !barEl) return;
+
+      if (appState.timerMode === 'unlimited') {
+        timerEl.textContent = frozen ? `∞ (${formatSecondsMMSS(appState.questionElapsed)})` : `∞ Tự do`;
+        timerEl.classList.remove('urgent');
+        barEl.style.width = '100%';
+        barEl.classList.remove('warning', 'urgent');
+        return;
+      }
+
+      const safeLeft = Math.max(0, val);
+      const q = appState.activeQuestions[appState.currentIndex];
+      const subPrefix = (q && q.part === 'part2' && appState.timerMode === 'subitem' && !frozen)
+        ? `Ý ${String.fromCharCode(97 + appState.activeSubIdx)}) `
+        : '';
+      timerEl.textContent = frozen ? `${formatSecondsMMSS(safeLeft)} (Xong)` : `${subPrefix}${formatSecondsMMSS(safeLeft)}`;
+      const pct = Math.max(0, Math.min(100, (safeLeft / limit) * 100));
+      barEl.style.width = pct + '%';
+
+      barEl.classList.remove('warning', 'urgent');
+      timerEl.classList.remove('urgent');
+      if (!frozen && safeLeft <= 10) {
+        barEl.classList.add('urgent');
+        timerEl.classList.add('urgent');
+      } else if (!frozen && safeLeft <= Math.ceil(limit * 0.3)) {
+        barEl.classList.add('warning');
+      }
+    }
+
+    function handleTimeout() {
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (!q || appState.answers[q.id]) return;
+
+      if (q.part === 'part2' && appState.timerMode === 'subitem') {
+        if (!appState.tfLocked[q.id]) appState.tfLocked[q.id] = [false, false, false, false];
+        appState.tfLocked[q.id][appState.activeSubIdx] = true;
+        playWrongSound();
+        if (appState.activeSubIdx < 3) {
+          appState.activeSubIdx += 1;
+          refreshPart2UiOnly();
+          startTimer(150);
+        } else {
+          submitTfAnswer(true);
+        }
+        return;
+      }
+
+      appState.streak = 0;
+
+      if (q.part === 'part1') {
+        appState.answers[q.id] = { selected: -1, isFullCorrect: false, scoreEarned: 0, timeSpent: q.timeLimit, timedOut: true };
+      } else if (q.part === 'part2') {
+        appState.answers[q.id] = { userBools: [null, null, null, null], correctItems: 0, isFullCorrect: false, scoreEarned: 0, timeSpent: q.timeLimit, timedOut: true };
+      } else {
+        appState.answers[q.id] = { userText: '(Hết giờ)', isFullCorrect: false, scoreEarned: 0, timeSpent: q.timeLimit, timedOut: true };
+      }
+
+      playWrongSound();
+      renderQuestionMap();
+      renderCurrentQuestion();
+      updateKpiStrip();
+    }
+
+    function showFeedbackPanel(q, ans) {
+      const panel = document.getElementById('feedback-panel');
+      const heading = document.getElementById('feedback-heading');
+      const body = document.getElementById('explanation-body');
+      if (!panel || !heading || !body) return;
+
+      panel.classList.remove('correct', 'wrong');
+      if (ans.isFullCorrect) {
+        panel.classList.add('correct');
+        heading.innerHTML = `<i data-lucide="check-circle-2" width="22" height="22"></i> Chính xác trọn điểm! (+${ans.scoreEarned.toFixed(2)} đ)`;
+      } else if (ans.scoreEarned > 0) {
+        panel.classList.add('correct');
+        heading.innerHTML = `<i data-lucide="check-circle" width="22" height="22"></i> Đúng ${ans.correctItems}/4 ý (+${ans.scoreEarned.toFixed(2)} / 1,00 đ)`;
+      } else if (ans.timedOut) {
+        panel.classList.add('wrong');
+        heading.innerHTML = `<i data-lucide="alarm-clock-off" width="22" height="22"></i> Hết thời gian! Đáp án chuẩn: ${getReadableCorrectAnswer(q)}`;
+      } else {
+        panel.classList.add('wrong');
+        heading.innerHTML = `<i data-lucide="x-circle" width="22" height="22"></i> Chưa chính xác! Đáp án chuẩn: ${getReadableCorrectAnswer(q)}`;
+      }
+
+      body.innerHTML = `<p><strong>Hướng dẫn giải chi tiết:</strong><br>${q.explanation}</p>`;
+      panel.classList.add('visible');
+    }
+
+    function getReadableCorrectAnswer(q) {
+      if (q.part === 'part1') return `Phương án ${String.fromCharCode(65 + q.correct)}`;
+      if (q.part === 'part2') {
+        return q.correctBools.map(function (b, i) {
+          return `${String.fromCharCode(97 + i)}) ${b ? 'Đúng' : 'Sai'}`;
+        }).join(' · ');
+      }
+      return q.displayAnswer;
+    }
+
+    function updateKpiStrip() {
+      const q = appState.activeQuestions[appState.currentIndex];
+      const total = appState.activeQuestions.length || 1;
+      const answeredList = Object.values(appState.answers);
+      const fullCorrectCount = answeredList.filter(function (a) { return a.isFullCorrect; }).length;
+      const pctDone = Math.round((answeredList.length / total) * 100);
+
+      const progEl = document.getElementById('kpi-progress');
+      const levelSubEl = document.getElementById('kpi-level-sub');
+      const scoreEl = document.getElementById('kpi-score');
+      const streakEl = document.getElementById('kpi-streak');
+      const accEl = document.getElementById('kpi-accuracy');
+      const corrSubEl = document.getElementById('kpi-correct-count');
+
+      if (progEl) progEl.textContent = `Câu ${appState.currentIndex + 1} / ${total}`;
+      if (levelSubEl && q) levelSubEl.textContent = `${q.partLabel} · ${q.topicLabel}`;
+      if (scoreEl) scoreEl.textContent = `${appState.totalScore.toFixed(2)} đ`;
+      if (streakEl) streakEl.textContent = `Chuỗi trọn điểm: ${appState.streak} câu`;
+      if (accEl) accEl.textContent = `${pctDone}%`;
+      if (corrSubEl) corrSubEl.textContent = `Trọn điểm ${fullCorrectCount} / ${answeredList.length} câu đã làm`;
+    }
+
+    function goPrevQuestion() {
+      if (appState.currentIndex > 0) jumpToQuestion(appState.currentIndex - 1);
+    }
+
+    function goNextQuestion() {
+      stopSpeech();
+      if (appState.currentIndex < appState.activeQuestions.length - 1) {
+        jumpToQuestion(appState.currentIndex + 1);
+      } else {
+        finishAndShowSummary();
+      }
+    }
+
+    function finishAndShowSummary() {
+      stopTimer();
+      stopSpeech();
+
+      const ws = document.getElementById('quiz-workspace');
+      const sum = document.getElementById('summary-section');
+      if (ws) ws.classList.add('hidden');
+      if (sum) sum.classList.add('visible');
+
+      const totalQ = appState.activeQuestions.length || 1;
+      const maxPossibleScore = appState.activeQuestions.reduce(function (s, q) { return s + q.maxScore; }, 0) || 10;
+      const answeredValues = Object.values(appState.answers);
+      const fullCorrectCount = answeredValues.filter(function (a) { return a.isFullCorrect; }).length;
+      const scoreRatioPct = Math.round((appState.totalScore / maxPossibleScore) * 100);
+      const normalizedGrade10 = ((appState.totalScore / maxPossibleScore) * 10).toFixed(2);
+      const totalTime = answeredValues.reduce(function (acc, a) { return acc + (a.timeSpent || 0); }, 0);
+      const avgTime = answeredValues.length > 0 ? (totalTime / answeredValues.length).toFixed(1) : '0.0';
+
+      let rankTitle = `Cần ôn tập thêm`;
+      if (Number(normalizedGrade10) >= 9.0) rankTitle = `Xuất sắc · Thủ khoa Vật lý`;
+      else if (Number(normalizedGrade10) >= 8.0) rankTitle = `Giỏi · Vững vàng kiến thức`;
+      else if (Number(normalizedGrade10) >= 6.5) rankTitle = `Khá · Nắm chắc trọng tâm`;
+      else if (Number(normalizedGrade10) >= 5.0) rankTitle = `Đạt yêu cầu · Tiếp tục bứt phá`;
+
+      const sName = appState.studentName || `Thí sinh Vật Lý 12`;
+      const sClass = appState.studentClass || `Khối 12`;
+
+      document.getElementById('summary-title').textContent = `Tổng kết: ${sName} (${sClass})`;
+      document.getElementById('summary-subtitle').textContent = `Hoàn thành đề Vật Lý Nhiệt — Chuyên Lê Hồng Phong Ninh Bình Lần 1 (Điểm thực tế: ${appState.totalScore.toFixed(2)} / ${maxPossibleScore.toFixed(2)} điểm).`;
+      document.getElementById('summary-grade-10').textContent = normalizedGrade10;
+      document.getElementById('summary-rank-badge').textContent = rankTitle;
+      document.getElementById('sum-total-score').textContent = `${appState.totalScore.toFixed(2)} / ${maxPossibleScore.toFixed(2)}`;
+      document.getElementById('sum-correct-ratio').textContent = `${fullCorrectCount} / ${totalQ}`;
+      document.getElementById('sum-accuracy-pct').textContent = `Hiệu suất điểm: ${scoreRatioPct}%`;
+      document.getElementById('sum-best-streak').textContent = `${appState.bestStreak} câu`;
+      document.getElementById('sum-avg-time').textContent = `${avgTime}s`;
+
+      if (!appState.summaryRecorded && answeredValues.length > 0) {
+        appState.summaryRecorded = true;
+        const entryId = Date.now();
+        appState.latestEntryId = entryId;
+        const modeMap = {
+          all: `Trọn đề (28 câu)`,
+          part1: `Phần I (18 câu)`,
+          part2: `Phần II (4 câu)`,
+          part3: `Phần III (6 câu)`
+        };
+        appState.leaderboard.push({
+          id: entryId,
+          name: sName,
+          className: sClass,
+          modeLabel: modeMap[appState.mode] || `Trọn đề`,
+          correctCount: fullCorrectCount,
+          totalCount: totalQ,
+          grade10: Number(normalizedGrade10),
+          rankTitle: rankTitle
+        });
+        appState.leaderboard.sort(function (a, b) {
+          if (b.grade10 !== a.grade10) return b.grade10 - a.grade10;
+          return b.correctCount - a.correctCount;
+        });
+        persistState();
+      }
+
+      renderPartAndTopicBreakdown();
+      renderLeaderboard();
+      renderReviewList();
+
+      if (scoreRatioPct >= 50) {
+        playVictoryFanfare();
+        launchFireworksBurst();
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function openLeaderboardPanel() {
+      stopTimer();
+      stopSpeech();
+      document.getElementById('quiz-workspace').classList.add('hidden');
+      document.getElementById('summary-section').classList.add('visible');
+      renderPartAndTopicBreakdown();
+      renderLeaderboard();
+      renderReviewList();
+      document.getElementById('leaderboard-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function returnToQuiz() {
+      stopFireworks();
+      document.getElementById('summary-section').classList.remove('visible');
+      document.getElementById('quiz-workspace').classList.remove('hidden');
+      buildActiveQuiz(appState.mode, true);
+    }
+
+    function renderPartAndTopicBreakdown() {
+      const parts = {
+        part1: { earned: 0, max: 0 },
+        part2: { earned: 0, max: 0 },
+        part3: { earned: 0, max: 0 }
+      };
+      const topics = {
+        state: { c: 0, t: 0 },
+        thermo: { c: 0, t: 0 },
+        temp: { c: 0, t: 0 },
+        heat: { c: 0, t: 0 },
+        exp: { c: 0, t: 0 }
+      };
+
+      appState.activeQuestions.forEach(function (q) {
+        const ans = appState.answers[q.id];
+        parts[q.part].max += q.maxScore;
+        if (topics[q.topicKey]) topics[q.topicKey].t += 1;
+        if (ans) {
+          parts[q.part].earned += ans.scoreEarned;
+          if (ans.isFullCorrect && topics[q.topicKey]) topics[q.topicKey].c += 1;
+        }
+      });
+
+      ['part1', 'part2', 'part3'].forEach(function (p) {
+        const statEl = document.getElementById('part-stat-' + p);
+        const barEl = document.getElementById('part-bar-' + p);
+        const pct = parts[p].max > 0 ? Math.round((parts[p].earned / parts[p].max) * 100) : 0;
+        if (statEl) statEl.textContent = `${parts[p].earned.toFixed(2)} / ${parts[p].max.toFixed(2)} đ (${pct}%)`;
+        if (barEl) barEl.style.width = pct + '%';
+      });
+
+      Object.keys(TOPIC_BUCKETS).forEach(function (key) {
+        const cfg = TOPIC_BUCKETS[key];
+        const statEl = document.getElementById(cfg.statId);
+        const barEl = document.getElementById(cfg.barId);
+        const data = topics[key];
+        const pct = data.t > 0 ? Math.round((data.c / data.t) * 100) : 0;
+        if (statEl) statEl.textContent = `${data.c} / ${data.t} (${pct}%)`;
+        if (barEl) barEl.style.width = pct + '%';
+      });
+    }
+
+    function renderLeaderboard() {
+      const emptyEl = document.getElementById('leaderboard-empty');
+      const wrapEl = document.getElementById('leaderboard-table-wrap');
+      const tbody = document.getElementById('leaderboard-tbody');
+      if (!emptyEl || !wrapEl || !tbody) return;
+
+      if (!appState.leaderboard.length) {
+        emptyEl.classList.remove('hidden');
+        wrapEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      wrapEl.classList.remove('hidden');
+      tbody.innerHTML = '';
+
+      appState.leaderboard.forEach(function (row, idx) {
+        const tr = document.createElement('tr');
+        if (row.id === appState.latestEntryId) tr.classList.add('is-current-user');
+        const medal = idx === 0 ? `★ #1` : `#${idx + 1}`;
+        tr.innerHTML = `
+          <td>${medal}</td>
+          <td>${escapeHtml(row.name)}</td>
+          <td>${escapeHtml(row.className)}</td>
+          <td>${escapeHtml(row.modeLabel)}</td>
+          <td>${row.correctCount} / ${row.totalCount}</td>
+          <td><strong>${Number(row.grade10).toFixed(2)}</strong></td>
+          <td>${escapeHtml(row.rankTitle)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function setReviewFilter(filterType) {
+      appState.reviewFilter = filterType;
+      ['all', 'wrong', 'correct'].forEach(function (f) {
+        const btn = document.getElementById('rev-filter-' + f);
+        if (btn) btn.classList.toggle('active', f === filterType);
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('review-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const filtered = appState.activeQuestions.filter(function (q) {
+        const ans = appState.answers[q.id];
+        if (appState.reviewFilter === 'correct') return ans && ans.isFullCorrect;
+        if (appState.reviewFilter === 'wrong') return !ans || !ans.isFullCorrect;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="color: var(--on-surface-variant); margin: 0;">Không có câu hỏi nào khớp với bộ lọc hiện tại.</p>`;
+        return;
+      }
+
+      filtered.forEach(function (q) {
+        const ans = appState.answers[q.id];
+        const isOk = ans && ans.isFullCorrect;
+        const item = document.createElement('div');
+        item.className = `review-item ${isOk ? 'correct' : 'wrong'}`;
+
+        let userChoice = `Chưa trả lời`;
+        if (ans) {
+          if (ans.timedOut && q.part !== 'part2') userChoice = `Hết thời gian`;
+          else if (q.part === 'part1') userChoice = `${String.fromCharCode(65 + ans.selected)}. ${q.options[ans.selected]}`;
+          else if (q.part === 'part2') userChoice = ans.userBools.map(function (b, i) { return `${String.fromCharCode(97 + i)}) ${b === null ? 'Bỏ trống' : (b ? 'Đúng' : 'Sai')}`; }).join(' · ') + ` (Đạt ${ans.scoreEarned.toFixed(2)}đ)`;
+          else userChoice = `${escapeHtml(ans.userText)}`;
+        }
+
+        item.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
+            <span class="level-pill level-${q.part}">${q.partLabel}</span>
+            <span class="stem-pill">${q.topicLabel}</span>
+          </div>
+          <p style="margin:0 0 0.45rem 0; font-weight:800;">${q.question}</p>
+          <p style="margin:0 0 0.25rem 0; font-size:0.9rem;"><strong>Bài làm của em:</strong> ${userChoice}</p>
+          <p style="margin:0 0 0.45rem 0; font-size:0.9rem;"><strong>Đáp án chuẩn:</strong> ${getReadableCorrectAnswer(q)}</p>
+          <p style="margin:0; font-size:0.9rem; color: var(--on-surface-variant);"><strong>Lời giải:</strong> ${q.explanation}</p>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function clearLeaderboard(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Bấm lần nữa để xác nhận xóa`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="trash-2" width="17" height="17" aria-hidden="true"></i> Xóa lịch sử bảng`;
+            if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="trash-2" width="17" height="17" aria-hidden="true"></i> Xóa lịch sử bảng`;
+      appState.leaderboard = [];
+      appState.latestEntryId = null;
+      persistState();
+      renderLeaderboard();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    }
+
+    function exportLeaderboardCsv() {
+      const header = `Hạng,Học sinh,Lớp,Phần thi,Số câu trọn điểm,Tổng câu,Điểm hệ 10,Xếp loại\n`;
+      const rows = appState.leaderboard.map(function (r, idx) {
+        return `${idx + 1},"${String(r.name).replace(/"/g, '""')}","${String(r.className).replace(/"/g, '""')}","${r.modeLabel}",${r.correctCount},${r.totalCount},${Number(r.grade10).toFixed(2)},"${r.rankTitle}"`;
+      }).join('\n');
+      const csvContent = '\uFEFF' + header + rows;
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bang-diem-vat-ly-12-chuyen-lhp-ninh-binh-lan1.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function cycleTimerMode() {
+      const order = ['unlimited', 'question', 'subitem'];
+      const nextIdx = (order.indexOf(appState.timerMode) + 1) % order.length;
+      appState.timerMode = order[nextIdx];
+      syncToggleButtonsUI();
+      persistState();
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (q && !appState.answers[q.id]) {
+        renderCurrentQuestion();
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      syncToggleButtonsUI();
+      persistState();
+      if (appState.soundEnabled) playCorrectSound();
+    }
+
+    function toggleAutoSpeech() {
+      appState.autoSpeech = !appState.autoSpeech;
+      syncToggleButtonsUI();
+      persistState();
+    }
+
+    function syncToggleButtonsUI() {
+      const timerBtn = document.getElementById('btn-toggle-timer');
+      const soundBtn = document.getElementById('btn-toggle-sound');
+      const autoBtn = document.getElementById('btn-toggle-autospeech');
+
+      if (timerBtn) {
+        timerBtn.classList.remove('active-army', 'active');
+        if (appState.timerMode === 'unlimited') {
+          timerBtn.innerHTML = `<i data-lucide="infinity" width="17" height="17" aria-hidden="true"></i> Thời gian: Tự do`;
+        } else if (appState.timerMode === 'question') {
+          timerBtn.classList.add('active-army');
+          timerBtn.innerHTML = `<i data-lucide="timer" width="17" height="17" aria-hidden="true"></i> Đếm ngược: 2p / 10p / 5p`;
+        } else {
+          timerBtn.classList.add('active');
+          timerBtn.innerHTML = `<i data-lucide="clock" width="17" height="17" aria-hidden="true"></i> Đếm ngược: 2p / 2,5p-ý / 5p`;
+        }
+      }
+      if (soundBtn) {
+        soundBtn.classList.toggle('active', appState.soundEnabled);
+        soundBtn.setAttribute('aria-pressed', String(appState.soundEnabled));
+        soundBtn.innerHTML = `<i data-lucide="${appState.soundEnabled ? 'volume-2' : 'volume-x'}" width="17" height="17" aria-hidden="true"></i> Âm thanh: ${appState.soundEnabled ? 'Bật' : 'Tắt'}`;
+      }
+      if (autoBtn) {
+        autoBtn.classList.toggle('active', appState.autoSpeech);
+        autoBtn.setAttribute('aria-pressed', String(appState.autoSpeech));
+        autoBtn.innerHTML = `<i data-lucide="mic" width="17" height="17" aria-hidden="true"></i> Tự đọc: ${appState.autoSpeech ? 'Bật' : 'Tắt'}`;
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    }
+
+    // Web Speech API
+    function stripHtmlToPlain(html) {
+      const temp = document.createElement('div');
+      temp.innerHTML = html;
+      return (temp.textContent || temp.innerText || '').trim();
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window && typeof window.speechSynthesis.cancel === 'function') {
+        window.speechSynthesis.cancel();
+      }
+      const statusEl = document.getElementById('speech-status');
+      if (statusEl) statusEl.textContent = '';
+    }
+
+    function speakVietnameseText(text) {
+      const statusEl = document.getElementById('speech-status');
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        if (statusEl) statusEl.textContent = `Trình duyệt hiện tại không hỗ trợ đọc giọng nói.`;
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        if (statusEl) statusEl.textContent = `Đã dừng đọc giọng nói.`;
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'vi-VN';
+      utter.rate = 0.98;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const viVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().startsWith('vi'); });
+      if (viVoice) utter.voice = viVoice;
+      utter.onstart = function () { if (statusEl) statusEl.textContent = `Đang phát giọng đọc tiếng Việt… (bấm lại nút đọc để dừng)`; };
+      utter.onend = function () { if (statusEl) statusEl.textContent = ''; };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrentQuestion() {
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (!q) return;
+      const ctxPlain = q.contextHtml ? stripHtmlToPlain(q.contextHtml) + '. ' : '';
+      const qPlain = stripHtmlToPlain(q.question);
+      let extra = '';
+      if (q.part === 'part1') {
+        extra = q.options.map(function (o, i) { return `Phương án ${String.fromCharCode(65 + i)}: ${stripHtmlToPlain(o)}`; }).join('. ');
+      } else if (q.part === 'part2') {
+        extra = q.statements.map(function (s) { return stripHtmlToPlain(s); }).join('. ');
+      }
+      speakVietnameseText(`${q.partLabel}. ${ctxPlain}${qPlain}. ${extra}`);
+    }
+
+    function speakCurrentExplanation() {
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (!q) return;
+      speakVietnameseText(`Hướng dẫn giải chi tiết: ${stripHtmlToPlain(q.explanation)}`);
+    }
+
+    // Web Audio API Sound Effects
+    function ensureAudioContext() {
+      if (!appState.soundEnabled) return null;
+      const AudioClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioClass) return null;
+      if (!audioCtx) audioCtx = new AudioClass();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, startDelay, gainPeak) {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      const start = ctx.currentTime + (startDelay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(gainPeak || 0.14, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0.14, 'triangle', 0, 0.16);
+      playTone(659.25, 0.14, 'triangle', 0.08, 0.16);
+      playTone(783.99, 0.18, 'triangle', 0.16, 0.18);
+      playTone(1046.5, 0.28, 'sine', 0.24, 0.18);
+    }
+
+    function playWrongSound() {
+      playTone(220, 0.18, 'sawtooth', 0, 0.08);
+      playTone(164.81, 0.28, 'triangle', 0.12, 0.12);
+    }
+
+    function playCountdownTick(secLeft) {
+      playTone(secLeft === 1 ? 1020 : 840, 0.07, 'square', 0, 0.07);
+    }
+
+    function playVictoryFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      const times = [0, 0.11, 0.22, 0.34, 0.50, 0.62];
+      notes.forEach(function (f, i) {
+        playTone(f, i === notes.length - 1 ? 0.45 : 0.15, 'triangle', times[i], 0.16);
+      });
+    }
+
+    // Fireworks
+    function launchFireworksBurst() {
+      const canvas = document.getElementById('fireworks-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      canvas.classList.add('active');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const palette = ['#dc2626', '#ea580c', '#f5b700', '#16a34a', '#0891b2', '#0b5ed7', '#7c3aed'];
+
+      function spawnBurst() {
+        const cx = canvas.width * (0.2 + Math.random() * 0.6);
+        const cy = canvas.height * (0.15 + Math.random() * 0.4);
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        for (let i = 0; i < 42; i++) {
+          const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.15;
+          const speed = 2.2 + Math.random() * 4.5;
+          fireworksParticles.push({
+            x: cx, y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            radius: 2.5 + Math.random() * 2.5,
+            color: color
+          });
+        }
+      }
+
+      spawnBurst();
+      if (fireworksBurstTimer) clearInterval(fireworksBurstTimer);
+      let burstCount = 0;
+      fireworksBurstTimer = setInterval(function () {
+        burstCount += 1;
+        spawnBurst();
+        if (burstCount >= 5) { clearInterval(fireworksBurstTimer); fireworksBurstTimer = null; }
+      }, 520);
+
+      cancelAnimationFrame(fireworksAnimId);
+      function animateFireworks() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = fireworksParticles.length - 1; i >= 0; i--) {
+          const p = fireworksParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.alpha -= 0.015;
+          if (p.alpha <= 0) { fireworksParticles.splice(i, 1); continue; }
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        if (fireworksParticles.length > 0 || fireworksBurstTimer !== null) {
+          fireworksAnimId = requestAnimationFrame(animateFireworks);
+        } else {
+          canvas.classList.remove('active');
+        }
+      }
+      fireworksAnimId = requestAnimationFrame(animateFireworks);
+    }
+
+    function stopFireworks() {
+      if (fireworksBurstTimer) { clearInterval(fireworksBurstTimer); fireworksBurstTimer = null; }
+      cancelAnimationFrame(fireworksAnimId);
+      fireworksParticles = [];
+      const canvas = document.getElementById('fireworks-canvas');
+      if (canvas) canvas.classList.remove('active');
+    }
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', function (e) {
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+      const ws = document.getElementById('quiz-workspace');
+      if (!ws || ws.classList.contains('hidden')) return;
+      const q = appState.activeQuestions[appState.currentIndex];
+      if (!q) return;
+
+      const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+      const k = e.key.toLowerCase();
+      if (q.part === 'part1' && (k in keyMap)) {
+        selectMcqAnswer(keyMap[k]);
+      } else if (e.key === 'ArrowRight' && appState.answers[q.id]) {
+        goNextQuestion();
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
